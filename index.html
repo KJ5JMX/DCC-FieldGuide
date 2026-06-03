@@ -1,0 +1,2057 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Dungeon Crawler Carl — Field Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="A spoiler-safe, chapter-gated fan field guide to Matt Dinniman's Dungeon Crawler Carl. Set your current chapter and the guide only shows what's been revealed on-page." />
+<style>
+  :root {
+    color-scheme: light;
+    --parchment: #f4ead2;
+    --parchment-2: #ebdfc0;
+    --ink: #2a1810;
+    --ink-soft: #4a3424;
+    --leather: #8b6f47;
+    --leather-dark: #5c4628;
+    --borant: #b3261e;
+    --gold: #c89538;
+    --moss: #2e7d32;
+    --system: #1864c8;
+    --system-soft: #e6efff;
+    --fog: #c9bd9e;
+    --known: #6a8f3d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.6), transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(139,111,71,0.18), transparent 50%),
+      var(--parchment);
+    background-attachment: fixed;
+    line-height: 1.5;
+    padding: 24px 24px 80px;
+  }
+  .page { max-width: 1100px; margin: 0 auto; }
+  header.title {
+    border-top: 3px double var(--leather-dark);
+    border-bottom: 3px double var(--leather-dark);
+    padding: 18px 4px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  h1 { margin: 0; font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .subtitle { font-style: italic; color: var(--ink-soft); margin-top: 4px; font-size: 14px; }
+  .strapline { font-size: 12px; color: var(--leather-dark); text-transform: uppercase; letter-spacing: 0.25em; margin-top: 2px; }
+  .gate {
+    background: var(--system-soft); border: 1px solid var(--system); border-radius: 6px;
+    padding: 12px 14px; margin: 0 0 18px;
+    font-family: "SF Mono", Menlo, Consolas, monospace; color: #0e3974;
+    box-shadow: 0 2px 0 rgba(24,100,200,0.18);
+  }
+  .gate .label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em;
+    opacity: 0.8; display: block; margin-bottom: 6px;
+  }
+  .gate-row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .gate select, .gate input[type="range"] {
+    font: inherit; color: inherit; background: white;
+    border: 1px solid var(--system); border-radius: 4px; padding: 4px 6px;
+  }
+  .gate input[type="range"] { padding: 0; width: 200px; }
+  .gate .pos {
+    font-size: 14px; margin-left: auto; background: var(--system); color: white;
+    padding: 4px 10px; border-radius: 12px; white-space: nowrap;
+  }
+  nav.tabs { display: flex; gap: 2px; margin-bottom: 18px; border-bottom: 2px solid var(--leather-dark); }
+  nav.tabs button {
+    font: inherit; background: transparent; color: var(--ink-soft);
+    border: none; padding: 10px 18px; cursor: pointer; font-size: 15px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border-bottom: 3px solid transparent; margin-bottom: -2px;
+  }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button.active { color: var(--ink); border-bottom-color: var(--borant); font-weight: 600; }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card {
+    background: rgba(255,253,245,0.7); border: 1px solid var(--leather);
+    border-radius: 4px; padding: 14px 16px;
+    box-shadow: 1px 2px 0 rgba(92,70,40,0.15); cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .card:hover { transform: translateY(-1px); box-shadow: 1px 3px 0 rgba(92,70,40,0.22); }
+  .card h3 { margin: 0 0 4px; font-size: 19px; letter-spacing: 0.02em; }
+  .card .epithet { font-style: italic; color: var(--ink-soft); font-size: 13px; margin-bottom: 8px; }
+  .card .meta { font-size: 12px; color: var(--leather-dark); text-transform: uppercase; letter-spacing: 0.12em; }
+  .pill {
+    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px;
+    background: var(--parchment-2); border: 1px solid var(--leather);
+    margin: 2px 4px 2px 0; color: var(--ink-soft);
+  }
+  .pill.system { background: var(--system-soft); border-color: var(--system); color: #0e3974; font-family: "SF Mono", Menlo, Consolas, monospace; }
+  /* ─── Character sheet ─── */
+  .char-sheet {
+    background: rgba(255,253,245,0.92);
+    border: 1px solid var(--leather);
+    border-radius: 4px;
+    padding: 20px 22px;
+    margin-top: 10px;
+    box-shadow: 0 1px 0 rgba(92,70,40,0.08), inset 0 0 0 4px rgba(139,111,71,0.05);
+  }
+  .sheet-head {
+    display: flex; gap: 18px; align-items: center;
+    padding-bottom: 14px; margin-bottom: 16px;
+    border-bottom: 2px double var(--leather);
+  }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: 36px; font-weight: 700;
+    color: white; flex-shrink: 0;
+    box-shadow: 0 0 0 3px var(--parchment), 0 0 0 4px var(--leather);
+  }
+  .sheet-head h2 { margin: 0; font-size: 26px; }
+  .sheet-head .epithet { font-style: italic; color: var(--ink-soft); font-size: 13px; margin: 2px 0 6px; }
+  .sheet-head .badges { display: flex; flex-wrap: wrap; gap: 4px; }
+
+  .sheet-section { margin-top: 18px; }
+  .sheet-section h4 {
+    margin: 0 0 10px; font-size: 12px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--leather-dark);
+    border-bottom: 1px solid var(--parchment-2); padding-bottom: 4px;
+  }
+  .sheet-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 18px 22px; margin-top: 18px;
+  }
+  @media (max-width: 700px) { .sheet-grid { grid-template-columns: 1fr; } }
+
+  /* Stat block — heroic hex */
+  .hex-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .hex {
+    background: var(--parchment-2); border: 1px solid var(--leather);
+    border-radius: 3px; padding: 8px 4px 6px; text-align: center;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  .hex .k { display: block; color: var(--leather-dark); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 2px; }
+  .hex .v { display: block; font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1; }
+  .hex.unknown .v { color: var(--fog); font-weight: 400; font-style: italic; }
+  .hex.standout { background: #f6e3bc; border-color: var(--gold); }
+  .hex.standout .v { color: #6a4a10; }
+  .stat-note {
+    font-size: 12px; color: #0e3974; margin-top: 8px;
+    padding: 6px 10px; background: var(--system-soft);
+    border-left: 3px solid var(--system); border-radius: 0 3px 3px 0;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+  .no-stats {
+    padding: 14px; text-align: center; color: var(--ink-soft); font-style: italic;
+    background: var(--parchment-2); border-radius: 3px; border: 1px dashed var(--leather);
+  }
+
+  /* Cast-grid section headings (Crawlers / Companions / NPCs) */
+  .cast-section {
+    grid-column: 1 / -1;
+    margin: 14px 0 6px;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--leather-dark);
+    border-bottom: 1px solid var(--leather);
+    padding-bottom: 4px;
+  }
+  .cast-section:first-child { margin-top: 0; }
+
+  /* Role badges + per-role tints on the sheet */
+  .pill.role-crawler   { background: #f7d4d2; border-color: var(--borant); color: #6e1612; font-weight: 700; letter-spacing: 0.14em; }
+  .pill.role-companion { background: #dfecd5; border-color: var(--moss);   color: #1c4e21; font-weight: 700; letter-spacing: 0.14em; }
+  .pill.role-npc       { background: var(--system-soft); border-color: var(--system); color: #0e3974; font-weight: 700; letter-spacing: 0.14em; }
+  .char-sheet.role-companion { border-color: var(--moss); }
+  .char-sheet.role-npc       { border-color: var(--system); }
+
+  /* Vitals / dossier card — replaces the six-stat hex for non-crawlers */
+  .vitals {
+    background: var(--parchment-2);
+    border: 1px solid var(--leather);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .vitals-head {
+    background: rgba(139,111,71,0.12);
+    padding: 6px 10px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--leather-dark);
+    border-bottom: 1px solid var(--leather);
+  }
+  .vitals-head span { color: var(--ink-soft); font-weight: 400; letter-spacing: 0.08em; }
+  .vitals-body {
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  /* Class progression */
+  ol.class-steps { list-style: none; padding: 0; margin: 0; }
+  ol.class-steps li {
+    background: var(--parchment-2); border: 1px solid var(--leather);
+    border-radius: 3px; padding: 8px 10px; margin-bottom: 6px;
+  }
+  ol.class-steps li .step-stamp {
+    float: right; font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 10px; color: var(--leather-dark);
+    background: var(--parchment); border-radius: 2px; padding: 1px 5px; margin-left: 6px;
+  }
+  ol.class-steps li .step-name { font-weight: 600; }
+  ol.class-steps li .step-note { font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+
+  /* Equipment grid: clickable cards (native <details>) */
+  .gear-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  details.gear-card {
+    background: rgba(255,253,245,0.7); border: 1px solid var(--leather);
+    border-radius: 3px; overflow: hidden;
+  }
+  details.gear-card[open] { background: var(--parchment-2); }
+  details.gear-card summary {
+    list-style: none; cursor: pointer; padding: 8px 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  details.gear-card summary::-webkit-details-marker { display: none; }
+  details.gear-card summary::before {
+    content: "❖"; color: var(--borant); font-size: 12px; margin-right: 4px;
+  }
+  details.gear-card[open] summary::before { content: "◆"; }
+  .gear-name { flex: 1; font-weight: 600; font-size: 14px; }
+  .gear-stamp {
+    font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 10px;
+    color: var(--leather-dark); background: var(--parchment);
+    padding: 1px 6px; border-radius: 2px; white-space: nowrap;
+  }
+  .gear-detail {
+    padding: 8px 12px 12px; font-size: 13px;
+    border-top: 1px dashed var(--leather);
+  }
+  .gear-kind {
+    display: inline-block; font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.16em; color: var(--leather-dark);
+    background: var(--parchment); border: 1px solid var(--leather);
+    padding: 1px 6px; border-radius: 10px; margin-bottom: 6px;
+  }
+  .gear-desc { color: var(--ink-soft); line-height: 1.45; }
+
+  /* Skills as cards */
+  .skill-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .skill-card {
+    background: rgba(255,253,245,0.7); border: 1px solid var(--leather);
+    border-radius: 3px; padding: 8px 12px;
+  }
+  .skill-card .skill-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+  .skill-card .skill-name { font-weight: 600; font-size: 14px; }
+  .skill-card .skill-desc { font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
+  ul.timeline { list-style: none; padding: 0; margin: 6px 0; }
+  ul.timeline li { padding: 4px 0 4px 22px; position: relative; border-bottom: 1px dotted var(--parchment-2); }
+  ul.timeline li:last-child { border: none; }
+  ul.timeline li::before { content: ""; position: absolute; left: 6px; top: 12px; width: 6px; height: 6px; background: var(--borant); border-radius: 50%; }
+  ul.timeline li .stamp { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11px; color: var(--leather-dark); background: var(--parchment-2); border-radius: 3px; padding: 1px 6px; margin-right: 6px; }
+  .system-msg { background: var(--system-soft); border-left: 4px solid var(--system); padding: 8px 12px; margin: 10px 0; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 13px; color: #0e3974; border-radius: 0 3px 3px 0; }
+  .map-wrap { display: grid; grid-template-columns: 240px 1fr; gap: 16px; }
+  .floor-list { display: flex; flex-direction: column; gap: 6px; }
+  .floor-list button {
+    text-align: left; font: inherit; background: rgba(255,253,245,0.7);
+    border: 1px solid var(--leather); border-radius: 3px; padding: 8px 10px;
+    cursor: pointer; color: var(--ink);
+  }
+  .floor-list button.locked {
+    color: var(--fog); cursor: not-allowed; font-style: italic;
+    background: repeating-linear-gradient(45deg, rgba(201,189,158,0.4), rgba(201,189,158,0.4) 6px, transparent 6px, transparent 12px), rgba(255,253,245,0.4);
+  }
+  .floor-list button.active { background: var(--parchment-2); border-color: var(--ink-soft); font-weight: 600; }
+  .floor-detail { background: rgba(255,253,245,0.85); border: 1px solid var(--leather); border-radius: 4px; padding: 18px; }
+  .floor-detail .header-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+  .floor-detail h2 { margin: 0; }
+  .floor-detail .biome { font-style: italic; color: var(--ink-soft); margin: 4px 0 14px; }
+  .loc-svg { width: 100%; height: 280px; background: linear-gradient(180deg, rgba(255,253,245,0.4), rgba(235,223,192,0.6)); border: 1px dashed var(--leather); border-radius: 3px; margin: 8px 0 14px; display: block; }
+  .locations { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .location { border: 1px solid var(--leather); border-radius: 3px; padding: 10px; background: rgba(255,253,245,0.7); }
+  .location.fog {
+    background: repeating-linear-gradient(45deg, rgba(201,189,158,0.3), rgba(201,189,158,0.3) 4px, transparent 4px, transparent 8px);
+    color: var(--fog); font-style: italic;
+  }
+  .location h5 { margin: 0 0 4px; font-size: 14px; }
+  .location .desc { font-size: 12px; color: var(--ink-soft); }
+  .row-list { display: flex; flex-direction: column; gap: 6px; }
+  .row {
+    background: rgba(255,253,245,0.7); border: 1px solid var(--leather); border-radius: 3px;
+    padding: 10px 14px; display: grid; grid-template-columns: 1.4fr 0.8fr 2fr 0.6fr;
+    gap: 12px; align-items: center; font-size: 14px;
+  }
+  .row h4 { margin: 0; font-size: 15px; font-weight: 600; }
+  .row .typ { color: var(--leather-dark); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .row .note { color: var(--ink-soft); font-size: 13px; }
+  .row .floor { font-size: 11px; font-family: "SF Mono", Menlo, Consolas, monospace; color: var(--leather-dark); text-align: right; }
+  @media (max-width: 700px) {
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    .map-wrap { grid-template-columns: 1fr; }
+  }
+  .empty { text-align: center; padding: 40px 20px; color: var(--ink-soft); font-style: italic; }
+
+  /* Map legend */
+  .map-legend {
+    display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+    font-size: 11px; color: var(--ink-soft);
+    margin: 4px 0 14px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    line-height: 1;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+  .legend-item svg { display: inline-block; }
+  .legend-dash {
+    display: inline-block; width: 18px; height: 1px;
+    border-top: 1.5px dashed var(--system);
+    vertical-align: middle;
+  }
+  .legend-path { color: var(--system); }
+
+  /* Items, grouped by owner */
+  .loadout { margin-bottom: 22px; }
+  .owner-header {
+    margin: 0 0 8px;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    border-bottom: 2px solid var(--leather);
+    padding-bottom: 4px;
+  }
+  .owner-header .owner-sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    font-style: italic;
+    letter-spacing: 0;
+    margin-left: 8px;
+  }
+  .data-error {
+    background: #fff3cd; border: 1px solid #b3261e; color: #6e1612;
+    padding: 14px 16px; margin: 0 0 16px; border-radius: 4px;
+    font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 13px;
+  }
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px dashed var(--leather); font-size: 12px; color: var(--ink-soft); text-align: center; }
+  footer a { color: var(--borant); }
+  .seal {
+    display: inline-block; font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 10px; color: var(--borant); border: 1px solid var(--borant);
+    padding: 1px 6px; border-radius: 2px; letter-spacing: 0.18em;
+    transform: rotate(-2deg); margin: 0 4px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="title">
+  <div class="strapline">A Crawler's Field Journal</div>
+  <h1>Dungeon Crawler Carl</h1>
+  <div class="subtitle">A fan-made, spoiler-safe field guide <span class="seal">Borant Inc</span></div>
+</header>
+
+<div id="dataError" class="data-error" style="display:none;">
+  Data files failed to load. If you opened <code>index.html</code> directly from
+  your filesystem, some browsers (notably Chrome on Linux) block local script
+  loads. Run a quick local server in this folder — e.g. <code>python3 -m http.server</code>
+  — and open <code>http://localhost:8000</code> instead. Firefox typically works without a server.
+</div>
+
+<div class="gate" id="gate">
+  <span class="label">&gt; spoiler gate :: set your current reading position</span>
+  <div class="gate-row">
+    <label>Book
+      <select id="bookSel"></select>
+    </label>
+    <label>Chapter
+      <input type="range" id="chSlider" min="1" max="50" value="1" />
+      <span id="chLabel" style="font-family: 'SF Mono', Menlo, Consolas, monospace;">1</span>
+    </label>
+    <span class="pos">Reading through: <b id="posLabel">B1 · Ch 1</b></span>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="crawlers" class="active">Cast</button>
+  <button data-tab="map">Map</button>
+  <button data-tab="bestiary">Bestiary</button>
+  <button data-tab="items">Items &amp; Loot</button>
+</nav>
+
+<section class="panel active" id="panel-crawlers">
+  <div class="grid" id="crawlerGrid"></div>
+  <div id="crawlerDetail"></div>
+</section>
+<section class="panel" id="panel-map">
+  <div class="map-wrap">
+    <div class="floor-list" id="floorList"></div>
+    <div class="floor-detail" id="floorDetail"></div>
+  </div>
+</section>
+<section class="panel" id="panel-bestiary">
+  <div class="row-list" id="bestiaryList"></div>
+</section>
+<section class="panel" id="panel-items">
+  <div class="row-list" id="itemsList"></div>
+</section>
+
+<footer>
+  Fan-made tribute to <b>Dungeon Crawler Carl</b> by Matt Dinniman.
+  Not affiliated with the author or publisher. No book excerpts reproduced.
+  Help us add entries: see <a href="CONTRIBUTING.md">CONTRIBUTING.md</a>.
+</footer>
+
+</div>
+
+<!-- BUNDLED_DATA_START — generated from data/*.js by bundle.js -->
+<script>
+/* Books in the Dungeon Crawler Carl series, with rough chapter counts so the
+   slider knows its bounds. Set placeholder:true on books you haven't yet
+   populated content for; they'll appear in the dropdown but be disabled.
+
+   Floor coverage notes (the dungeon has 18 floors total in canon):
+     Book 1  → Floors 1–2
+     Book 2  → Floor 3 (The Over City)
+     Book 3  → Floor 4 (The Iron Tangle)
+     Book 4  → Floor 5 (The Bubbles)
+     Book 5  → Floor 6 (The Hunting Grounds)
+     Book 6  → Floors 7–8 (glass tunnels + Earth replica)
+     Book 7  → Floor 9 (Faction Wars)
+     Book 8  → Floor 10 onwards
+*/
+window.DCC = window.DCC || {};
+window.DCC.books = [
+  { n: 1, title: "Dungeon Crawler Carl",             chapters: 53 },
+  { n: 2, title: "Carl's Doomsday Scenario",         chapters: 50 },
+  { n: 3, title: "The Dungeon Anarchist's Cookbook", chapters: 60 },
+  { n: 4, title: "The Gate of the Feral Gods",       chapters: 60 },
+  { n: 5, title: "The Butcher's Masquerade",         chapters: 60 },
+  { n: 6, title: "The Eye of the Bedlam Bride",      chapters: 60 },
+  { n: 7, title: "This Inevitable Ruin",             chapters: 60 },
+  { n: 8, title: "A Parade of Horribles",            chapters: 60 },
+];
+
+</script>
+<script>
+/* Crawlers and major NPCs.
+
+   Required fields:
+     id            string  url-safe slug, unique
+     name          string  display name
+     epithet       string  one-line subtitle / role
+     species       string  short race/species note
+     firstAppears  {b,c}   book + chapter the character first appears on-page
+
+   Optional fields (each sub-fact carries its own {reveal: {b,c}} so the UI
+   can hide later reveals until the reader's slider catches up):
+     bio       [ {text, reveal: {b,c}} ]
+     class     [ {name, note?, reveal: {b,c}} ]
+     stats     [ {str, con, dex, int, wis, cha, note?, reveal: {b,c}} ]
+                 An array of snapshots. The renderer shows the most-recently-
+                 revealed snapshot at the slider's current position, so the
+                 sheet evolves across the books. Each stat field may be `null`
+                 — it renders as "?". Use `note` to narrate state where exact
+                 figures aren't documented.
+     skills    [ {name, desc, reveal: {b,c}} ]
+     gear      [ {name, desc, reveal: {b,c}} ]
+     quirks    [ {text, reveal: {b,c}} ]
+
+   See CONTRIBUTING.md for the full schema and worked examples.
+   Sources: crawlerscookbook.com and dungeon-crawler-carl.fandom.com.
+*/
+window.DCC = window.DCC || {};
+window.DCC.crawlers = [
+
+  /* ──────────────────────────────── Carl ──────────────────────────────── */
+  {
+    id: "carl",
+    role: "crawler",
+    name: "Carl",
+    epithet: "Crawler #4,122 · 25th holder of the Dungeon Anarchist's Cookbook",
+    species: "Primal (Earthling, Coast Guard veteran)",
+    firstAppears: { b: 1, c: 1 },
+    bio: [
+      { text: "27 years old, U.S. Coast Guard veteran, marine technician who fixed electrical systems for rich owners and their party boats.",                                        reveal: { b: 1, c: 1 } },
+      { text: "Lived in Seattle with girlfriend Beatrice and her award-winning show cat, Princess Donut. Beatrice cheated on him; that's the state of play when the world ends.",   reveal: { b: 1, c: 1 } },
+      { text: "Earth's man-made structures collapse at 2:23 AM Pacific on January 3rd. Carl survives because he was outside chasing the cat in his underwear.",                     reveal: { b: 1, c: 1 } },
+      { text: "Wears boxer shorts, a leather jacket, and his ex-girlfriend's too-small pink Crocs. The wardrobe situation never fully resolves.",                                    reveal: { b: 1, c: 1 } },
+      { text: "His catchphrase 'Goddammit, Donut' is adopted by the alien audience before Carl realises it's a catchphrase. Documented 181+ uses across the series.",               reveal: { b: 1, c: 3 } },
+      { text: "Carl is the 25th holder of the Dungeon Anarchist's Cookbook — an underground guide passed between crawlers, invisible to producers, visible to the System AI.",      reveal: { b: 3, c: 1 } },
+    ],
+    class: [
+      { name: "Crawler (no class yet)",
+        note: "Floors 1–2 are tutorial; classes are picked on Floor 3.",
+        reveal: { b: 1, c: 2 } },
+      { name: "Compensated Anarchist",
+        note: "A Monk/Rogue trap-making, bomb-making, social-media dynamo. Will throw a Molotov and then plead on camera for the violence to stop. Carl is the only crawler this season to pick it.",
+        reveal: { b: 2, c: 1 } },
+      { name: "Race: Primal",
+        note: "Selected on Floor 3 alongside the class.",
+        reveal: { b: 2, c: 1 } },
+      { name: "Class spec: Agent Provocateur",
+        note: "Floor-6 specialisation of Compensated Anarchist — bomb-focused.",
+        reveal: { b: 5, c: 1 } },
+    ],
+    stats: [
+      { reveal: { b: 1, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floors 1-2 are tutorial. The System doesn't issue a class — or a stat sheet — until Floor 3." },
+      { reveal: { b: 2, c: 1 }, str: null, con: null, dex: 10, int: null, wis: null, cha: 25,
+        note: "Carl picks Compensated Anarchist on Floor 3. Class minima force CHA 25 and DEX 10. He dumps 17 of 36 free points into CHA and 6 into DEX, leaving 13 to distribute (the wiki doesn't specify where)." },
+      { reveal: { b: 3, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Iron-Tangle leveling. Carl gains stat points each level; per-floor figures aren't on the wiki. Compensated Anarchist scales hardest in CHA, DEX, and INT." },
+      { reveal: { b: 4, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 5 — Carl leads ~150 under-levelled crawlers across the Bubbles. Levels (and stat points) accumulate sharply through this stretch." },
+      { reveal: { b: 5, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 6 — Agent Provocateur class specialisation unlocks. Significant stat-point rewards from the spec; trap and bomb scaling improves." },
+      { reveal: { b: 6, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floors 7-8. The Ring of Divine Suffering and the AI-deterioration plot threads start to affect Carl's effective stats in non-numeric ways." },
+      { reveal: { b: 7, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 9 Faction Wars. Carl is by now a top-tier crawler with command of a 30-day campaign for Castle Larracos. Specific stat figures still not documented." },
+    ],
+    skills: [
+      { name: "Bare Knuckles",                desc: "Unarmed strike. Carl's opener while still in his underwear.",                                                                        reveal: { b: 1, c: 3 } },
+      { name: "Iron Punch",                   desc: "Charged unarmed strike — the version that follows after Bare Knuckles.",                                                             reveal: { b: 1, c: 5 } },
+      { name: "Barefoot combat (Pedicure-buffed)", desc: "Feet are invulnerable while the Pedicure Kit is equipped. Kicks and stomps scale unreasonably.",                                  reveal: { b: 1, c: 10 } },
+      { name: "Explosives Handling",          desc: "Class skill line. By the time he picks Compensated Anarchist he's already at Level 5 in this.",                                       reveal: { b: 2, c: 1 } },
+      { name: "Trap-building / demolitions",  desc: "Compensated Anarchist toolkit — Carl's preferred way of starting any fight.",                                                          reveal: { b: 2, c: 5 } },
+    ],
+    gear: [
+      { name: "Leather jacket, heart-print boxer shorts, pink Crocs",
+        desc: "Starting equipment. Crocs are lost early; the boxer-shorts theme stays for the entire series.",
+        reveal: { b: 1, c: 1 } },
+      { name: "Enchanted Pedicure Kit of the Sylph",
+        desc: "Makes Carl's feet invulnerable. Comes with a permanent restriction: he can never wear shoes again. The System AI's favourite gift.",
+        reveal: { b: 1, c: 10 } },
+      { name: "Soul crystal (unstable)",
+        desc: "Essentially a ticking bomb. Carl carries it around for a while before resolving the situation.",
+        reveal: { b: 1, c: 20 } },
+      { name: "The Dungeon Anarchist's Cookbook",
+        desc: "Underground survival guide. Carl is its 25th holder. Invisible to viewers, visible to the System AI, which has opinions about his reading speed.",
+        reveal: { b: 3, c: 1 } },
+      { name: "Ring of Divine Suffering",
+        desc: "Cursed ring from the Desperado Club. The side effects are complicated and don't fully surface until later books.",
+        reveal: { b: 3, c: 30 } },
+      { name: "Arrow of Enthusiastic Double Gonorrhea",
+        desc: "Projectile that does exactly what the name suggests. Creates enemies at the divine tier.",
+        reveal: { b: 4, c: 30 } },
+      { name: "Enchanted BigBoi Boxers (white with red hearts)",
+        desc: "His non-magical underwear is unsalvageable; the dungeon eventually supplies enchanted replacements.",
+        reveal: { b: 7, c: 1 } },
+      { name: "Enchanted Roll of Never-ending Duct Tape",
+        desc: "Confirmed loadout item by Floor 9. Carl uses it for exactly what you would expect.",
+        reveal: { b: 7, c: 1 } },
+      { name: "Jug O'Boom",
+        desc: "Explosive weapon. Compensated-Anarchist diplomacy.",
+        reveal: { b: 7, c: 1 } },
+    ],
+    quirks: [
+      { text: "Stomping enemies barefoot earns him the 'Podophilia!' achievement on Floor 1. The System AI starts calling itself 'daddy.' This is a recurring problem.", reveal: { b: 1, c: 10 } },
+      { text: "On Floor 5 he refuses to stomp a wave of frenzied gerbils; the AI sends an endless wave until he gives in and crushes fifty. Achievement: 'You're the Reason Why Daddy Drinks!'", reveal: { b: 4, c: 30 } },
+      { text: "Refuses to leave a teammate behind. Adopts the cockroaches on Floor 1 and the under-levelled crawlers on Floor 5.",                                    reveal: { b: 4, c: 1 } },
+      { text: "Solves political problems with explosives. This is not a metaphor.",                                                                                  reveal: { b: 5, c: 1 } },
+    ],
+  },
+
+  /* ──────────────────────────────── Princess Donut ──────────────────────────────── */
+  {
+    id: "donut",
+    role: "crawler",
+    name: "Princess Donut the Queen Anne Chonk",
+    epithet: "Party Leader · Grand Champion Best in Dungeon · #1 Ranked Crawler",
+    species: "Cat (Enhanced Growth Buff) — tortoiseshell Persian",
+    firstAppears: { b: 1, c: 1 },
+    bio: [
+      { text: "Award-winning show cat. Former owner: Miss Bea, Carl's ex-girlfriend. Two-time Best in Show before the world ended.",                                                  reveal: { b: 1, c: 1 } },
+      { text: "Watched Lifetime, HGTV, and The A-Team before the dungeon. Understood narrative structure before she could talk; insisted on telling Carl so the moment she could.",   reveal: { b: 1, c: 2 } },
+      { text: "Becomes sapient on Floor 1 by eating an Enhanced Pet Biscuit despite Carl's protest — melts into 'a furry heap of goo' and re-emerges talking, casting, and pristine.", reveal: { b: 1, c: 3 } },
+      { text: "First act as a sapient being: renames the party 'The Royal Court of Princess Donut' and demotes Carl to 'Royal Bodyguard.'",                                          reveal: { b: 1, c: 4 } },
+      { text: "Highest Charisma stat in the entire dungeon. The System confirms it. It is not a boast.",                                                                              reveal: { b: 1, c: 6 } },
+      { text: "Picks up Mongo from a Floor 2 reward room — a velociraptor in need of a crawler bond before the floor collapsed. Donut wanted a dinosaur; Donut got a dinosaur.",      reveal: { b: 1, c: 45 } },
+      { text: "By Book 7 she is Level 135 with roughly 47 billion galactic followers.",                                                                                               reveal: { b: 7, c: 1 } },
+    ],
+    class: [
+      { name: "Former Child Actor",
+        note: "A bard/rogue hybrid that lets Donut pick a temporary new class on every floor. Selected on Floor 3.",
+        reveal: { b: 2, c: 1 } },
+      { name: "Class spec: Legendary Diva",
+        note: "Floor-6 specialisation — Donut casts spells by SINGING. Mordecai's face when he learned was reportedly the most satisfying moment of her career.",
+        reveal: { b: 5, c: 1 } },
+      { name: "Role: Deck Master",
+        note: "Floor 8's card-battle system. Donut plays the battle cards in combat; chooses summons; runs the deck.",
+        reveal: { b: 6, c: 30 } },
+    ],
+    stats: [
+      { reveal: { b: 1, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Sapience day-zero. Donut has just eaten the Enhanced Pet Biscuit; her formal stat sheet isn't issued yet." },
+      { reveal: { b: 1, c: 6 }, str: 1,    con: 2,    dex: 6,    int: 6,    wis: 4,    cha: 8,
+        note: "Initial stat block on the tutorial floors. The System will later confirm her Charisma as the highest in the entire dungeon." },
+      { reveal: { b: 2, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: 12,
+        note: "Floor 3: picks Former Child Actor (bard/rogue hybrid). Free class-pick each floor; CHA leads the leaderboard." },
+      { reveal: { b: 4, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 5 — knocked unconscious into the water at the Sea castle. Survives and emerges with damp dignity and several new levels." },
+      { reveal: { b: 5, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 6: Legendary Diva specialisation. Casts spells by singing. Becomes #1 ranked crawler in the dungeon. Headlines the Butcher's Masquerade." },
+      { reveal: { b: 6, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floors 7-8: takes the Deck Master role for card-battle combat. Deck includes Alpha Carl, Raul the crab, Lazarus." },
+      { reveal: { b: 7, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: 99,
+        note: "Level 135 by Book 7. ~47 billion galactic followers. Unlocks the spell 'War Crime.' Charisma still tops the dungeon leaderboard (placeholder figure used here — exact number not documented)." },
+    ],
+    skills: [
+      { name: "Torch",          desc: "Cantrip-level light. Standard caster issue.",                                                  reveal: { b: 1, c: 4 } },
+      { name: "Magic Missile",  desc: "Reliable single-target damage. Donut's first real spell.",                                     reveal: { b: 1, c: 5 } },
+      { name: "Bedazzle",       desc: "Charm-line spell. Crowd-control by way of fan adoration.",                                     reveal: { b: 1, c: 9 } },
+      { name: "Cast-by-singing", desc: "Legendary Diva mechanic. Donut cannot technically sing. The spells work anyway.",             reveal: { b: 5, c: 1 } },
+      { name: "Summoner kit",   desc: "Fights at range; getting dirty is beneath her.",                                               reveal: { b: 2, c: 10 } },
+      { name: "War Crime",      desc: "Floor-9 signature spell. Not subtle. The name is accurate.",                                   reveal: { b: 7, c: 30 } },
+    ],
+    gear: [
+      { name: "Enchanted Tiara of a Thousand Lights",
+        desc: "Donut's signature headgear and magical focus. Upgraded multiple times across the series; details classified because they're fabulous.",
+        reveal: { b: 1, c: 1 } },
+      { name: "Grooming kit",
+        desc: "Sponsor-supplied. Donut will not enter combat un-groomed.",
+        reveal: { b: 1, c: 4 } },
+      { name: "Battle deck",
+        desc: "Floor 8 only. Includes a seal creature, Raul the crab, a terrifying giant cat, Alpha Carl, and the combined entity 'Lazarus' (Uzi Jesus + Asojano).",
+        reveal: { b: 6, c: 30 } },
+    ],
+    quirks: [
+      { text: "Will not enter combat with split ends.",                                                                                                                    reveal: { b: 1, c: 4 } },
+      { text: "Hates dogs — all of them. Hates water. Hates being underestimated. Hates the System AI's foot fetish.",                                                     reveal: { b: 1, c: 10 } },
+      { text: "Speaks in ALL CAPS when stressed. 'I AM YELLING, CARL' is her clarification when Carl complains about the caps.",                                           reveal: { b: 1, c: 12 } },
+      { text: "'I am a Princess, Carl. I don't do stealth.' — said in every book.",                                                                                        reveal: { b: 1, c: 20 } },
+      { text: "Mongo lost the Floor 6 pet show to Garret (owned by Tserendolgor). Donut has filed 214 formal complaints. She intends to file 214 more.",                   reveal: { b: 5, c: 1 } },
+    ],
+  },
+
+  /* ──────────────────────────────── Mongo ──────────────────────────────── */
+  {
+    id: "mongo",
+    role: "companion",
+    name: "Mongo",
+    epithet: "Donut's velociraptor · royal steed of the Royal Court",
+    species: "Velociraptor (Jurassic-Park-scale variant)",
+    firstAppears: { b: 1, c: 45 },
+    bio: [
+      { text: "Hatched on Floor 2 from a reward-room egg. Started at 7 inches tall. Has grown considerably.",                                                                  reveal: { b: 1, c: 45 } },
+      { text: "Bonded with Donut, not Carl. This is correct — Donut called dibs.",                                                                                              reveal: { b: 1, c: 45 } },
+      { text: "Stomach is a mystery of dungeon biology. He has consumed items that should not be consumable and regurgitated items that should not have survived the trip.",   reveal: { b: 2, c: 1 } },
+      { text: "Once swallowed a reincarnated Tummyacher whole. Then barfed it up. The Tummyacher was fine. Nobody else was fine.",                                              reveal: { b: 4, c: 1 } },
+    ],
+    class: [
+      { name: "Dinosaur (no class selection for pets)", reveal: { b: 1, c: 45 } },
+    ],
+    stats: [
+      { reveal: { b: 1, c: 45 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Pets in the dungeon don't receive a stat sheet the way crawlers do. Mongo levels through bond-XP shared with Donut." },
+      { reveal: { b: 2, c: 1 },  str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 3: Mongo grows substantially; his bite is now a credible combat opener." },
+      { reveal: { b: 5, c: 1 },  str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 6: enters the pet show. Loses to Garret (allegedly rigged). Combat performance is unaffected by competitive judging." },
+      { reveal: { b: 7, c: 1 },  str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 9 Faction Wars: Mongo has become a credible heavy-mounted shock unit when Donut rides him." },
+    ],
+    skills: [
+      { name: "Bite / pounce",  desc: "Closes distance, removes a face. Often the opener.",                  reveal: { b: 2, c: 1 } },
+      { name: "SKREEE",         desc: "Communication. Combat shrieking. Joy. All-purpose.",                  reveal: { b: 1, c: 45 } },
+      { name: "Garbage disposal", desc: "Eats anything; will eat it again after throwing it up.",            reveal: { b: 2, c: 1 } },
+    ],
+    gear: [
+      { name: "Bonded-pet collar",   desc: "Standard issue. Marks Donut as his crawler.",  reveal: { b: 1, c: 45 } },
+      { name: "Combat saddle",       desc: "Eventually fitted so Donut can ride him into a fight. Practical and absolutely ridiculous.", reveal: { b: 2, c: 30 } },
+    ],
+    quirks: [
+      { text: "Loud, hungry, single-minded affection. He adores Donut with the uncomplicated devotion of a creature whose brain is 90% appetite.", reveal: { b: 1, c: 45 } },
+      { text: "Was ROBBED at the Floor 6 pet show. Donut will die on this hill. She will kill on this hill.",                                       reveal: { b: 5, c: 1 } },
+    ],
+  },
+
+  /* ──────────────────────────────── Mordecai ──────────────────────────────── */
+  {
+    id: "mordecai",
+    role: "npc",
+    name: "Mordecai",
+    epithet: "Game guide · former crawler · perpetually exasperated",
+    species: "Kua-tin (aquatic alien race, shapeshifter)",
+    firstAppears: { b: 1, c: 2 },
+    bio: [
+      { text: "A kua-tin who once crawled himself — reached Floor 11 in a previous season of Dungeon Crawler World before his run ended.",                                  reveal: { b: 1, c: 2 } },
+      { text: "Operates a tutorial guild on Floor 1. Carl and Donut are assigned to him, which he experiences as a personal disaster.",                                      reveal: { b: 1, c: 2 } },
+      { text: "Shapeshifts forms by floor — appears as a rat-like bugaboo on Floor 2, among other forms.",                                                                   reveal: { b: 1, c: 50 } },
+      { text: "Mongo once crapped in Mordecai's mother's ashes. His response: 'This is so not worth it. Not worth it at all.' He stayed anyway. He always stays.",           reveal: { b: 2, c: 1 } },
+      { text: "Later becomes Donut's manager as well as Carl's guide.",                                                                                                      reveal: { b: 2, c: 5 } },
+    ],
+    class: [
+      { name: "Former Crawler (Floor 11)", reveal: { b: 1, c: 4 } },
+    ],
+    stats: [
+      { reveal: { b: 1, c: 4 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "NPC game guide. Mordecai isn't on the leaderboard, but he reached Floor 11 in a previous season — implying serious power even now." },
+      { reveal: { b: 2, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Becomes Donut's manager in addition to Carl's guide. Workload increasing; patience decreasing." },
+      { reveal: { b: 5, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "By the Butcher's Masquerade arc he has resigned himself to Donut casting spells by singing. Stats are not really the metric here." },
+    ],
+    skills: [
+      { name: "Shapeshifting",      desc: "Kua-tin racial. Different forms for different floors and tasks.",                          reveal: { b: 1, c: 50 } },
+      { name: "Alchemy knowledge",  desc: "Surprisingly deep. Useful for potions, antidotes, and reading the system mechanics.",     reveal: { b: 2, c: 6 } },
+      { name: "Meta knowledge",      desc: "Decades of context on Borant, sponsors, faction politics. Explains the rules of the show itself.", reveal: { b: 2, c: 3 } },
+    ],
+    gear: [],
+    quirks: [
+      { text: "Patience is a finite resource Carl and Donut deplete daily.",                                                                                       reveal: { b: 1, c: 4 } },
+      { text: "Will hang up if you waste his time. Will always answer when it matters.",                                                                            reveal: { b: 2, c: 4 } },
+    ],
+  },
+
+  /* ──────────────────────────────── Katia Grimmsdottir ──────────────────────────────── */
+  {
+    id: "katia",
+    role: "crawler",
+    name: "Katia Grimmsdottir",
+    epithet: "Icelandic art professor · 'Grim' in her crawler ID",
+    species: "Doppelgänger (race selected later)",
+    firstAppears: { b: 1, c: 20 },
+    bio: [
+      { text: "Former art professor from Iceland. Encountered by Carl and Donut during the chaos of the early floors.",                                                      reveal: { b: 2, c: 1 } },
+      { text: "Persuaded by her game guide Bannon to pick the Monster Truck Driver class and Doppelgänger race.",                                                            reveal: { b: 2, c: 10 } },
+      { text: "Becomes one of the few people Carl trusts without reservation.",                                                                                              reveal: { b: 3, c: 1 } },
+    ],
+    class: [
+      { name: "Monster Truck Driver",
+        note: "A momentum-based tank class with a constitution buff. Joined to her Doppelgänger race, she becomes a moving wall that can also rearrange its own shape.",
+        reveal: { b: 2, c: 10 } },
+      { name: "Race: Doppelgänger",
+        note: "Lets Katia reshape her body and equipped gear like clay into any form of equal mass.",
+        reveal: { b: 2, c: 10 } },
+    ],
+    stats: [
+      { reveal: { b: 1, c: 20 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Pre-Floor-3. No class picked yet. Tutorial-tier crawler." },
+      { reveal: { b: 2, c: 10 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Picks Monster Truck Driver (Doppelgänger race) on Floor 3. Momentum-based CON buff — she gets tougher the faster she moves." },
+      { reveal: { b: 3, c: 1 },  str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Iron Tangle. Mass-shaping starts being a serious tactical asset." },
+      { reveal: { b: 5, c: 1 },  str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Hunting Grounds. One of the few crawlers Carl trusts without reservation." },
+      { reveal: { b: 7, c: 1 },  str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 9 Faction Wars. Stats not on the wiki, but she's by now a tier-1 problem for anyone she charges." },
+    ],
+    skills: [
+      { name: "Mass-shaping",      desc: "Reshape body and gear into any form of equal mass.",                                  reveal: { b: 2, c: 15 } },
+      { name: "Momentum tanking",  desc: "Constitution scales with kinetic energy; she gets tougher the faster she's moving.",  reveal: { b: 2, c: 20 } },
+    ],
+    gear: [
+      { name: "Equipped gear (mass-bound)", desc: "Whatever she's wearing becomes part of her reshape pool. Loadout details vary by what she just reshaped through.", reveal: { b: 2, c: 15 } },
+    ],
+    quirks: [
+      { text: "Quieter than the rest of the party by a wide margin. Tougher than any of them by a wider margin.", reveal: { b: 3, c: 1 } },
+    ],
+  },
+
+  /* ──────────────────────────────── Samantha / Psamathe ──────────────────────────────── */
+  {
+    id: "samantha",
+    role: "companion",
+    name: "Samantha (Psamathe)",
+    epithet: "Banished demi-goddess of Unrequited Love — in a sex-doll head",
+    species: "Lesser deity, currently a decapitated Lika sex-doll head",
+    firstAppears: { b: 4, c: 1 },
+    bio: [
+      { text: "Psamathe, a banished lesser deity of Unrequited Love, now inhabits the severed head of a Lika sex doll. The System AI acknowledges that this is a lot.",                  reveal: { b: 4, c: 1 } },
+      { text: "Joins the party on Floor 5 and travels with Carl from there.",                                                                                                            reveal: { b: 4, c: 1 } },
+    ],
+    class: [],
+    stats: [
+      { reveal: { b: 4, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Banished and reduced. She's a head. The traditional six-stat sheet doesn't really apply." },
+      { reveal: { b: 5, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 6: divine remnants still useful for knowledge and certain magics, even in this condition." },
+      { reveal: { b: 7, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Faction Wars era. Travels with Carl; relevance to the plot exceeds her physical capacity by a wide margin." },
+    ],
+    skills: [
+      { name: "Divine remnants",  desc: "Some of her former godhood still works — knowledge, certain magics — but in a deeply diminished state.", reveal: { b: 4, c: 4 } },
+    ],
+    gear: [
+      { name: "Her own head",     desc: "She is the head. Has to be carried around. The party takes turns.", reveal: { b: 4, c: 1 } },
+    ],
+    quirks: [
+      { text: "Demi-divinity in the world's least dignified container. She has Opinions.", reveal: { b: 4, c: 4 } },
+    ],
+  },
+
+  /* ──────────────────────────────── Imani ──────────────────────────────── */
+  {
+    id: "imani",
+    role: "crawler",
+    name: "Imani",
+    epithet: "Guildmaster of Safehome Yolanda · Meadow Lark party",
+    species: "Obsidian Butterfly (race selected on Floor 3)",
+    firstAppears: { b: 2, c: 1 },
+    bio: [
+      { text: "Before the Transformation: a caregiver at Meadow Lark Elder Care Facility in Wenatchee, WA.",                            reveal: { b: 2, c: 1 } },
+      { text: "Member of the Meadow Lark party and guildmaster of Safehome Yolanda — one of Carl and Donut's most trusted allies.",     reveal: { b: 3, c: 1 } },
+    ],
+    class: [
+      { name: "Race: Obsidian Butterfly",
+        note: "Selected on Floor 3. Grants flight.",
+        reveal: { b: 2, c: 5 } },
+      { name: "Fire Spiritualist",
+        note: "Support / healer class capable of imparting buffs with her wings.",
+        reveal: { b: 2, c: 5 } },
+    ],
+    stats: [
+      { reveal: { b: 2, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "First seen on the Over City. Pre-class allocation." },
+      { reveal: { b: 2, c: 5 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 3: picks Fire Spiritualist + Obsidian Butterfly race. Wing-based buff caster; allocation prioritises support stats." },
+      { reveal: { b: 3, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Becomes guildmaster of Safehome Yolanda. Coordinates a whole alliance, not just her party." },
+      { reveal: { b: 5, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Hunting Grounds: critical ally in the survival logistics of multiple parties at once." },
+    ],
+    skills: [
+      { name: "Flight (winged)",  desc: "Obsidian Butterfly racial. Lets her reposition mid-fight and bypass terrain.", reveal: { b: 2, c: 5 } },
+      { name: "Healing & buffs",  desc: "Wings impart support magic — keeps her group alive in long engagements.",      reveal: { b: 2, c: 5 } },
+    ],
+    gear: [],
+    quirks: [
+      { text: "Quiet and devoutly religious. Soft-spoken until protecting someone — at which point she becomes whatever is required.", reveal: { b: 3, c: 1 } },
+    ],
+  },
+
+  /* ──────────────────────────────── Bautista ──────────────────────────────── */
+  {
+    id: "bautista",
+    role: "crawler",
+    name: "Daniel Bautista",
+    epithet: "Swashbuckler · entered the dungeon with sisters and cousins",
+    species: "Tigran (race selected, later regretted)",
+    firstAppears: { b: 3, c: 1 },
+    bio: [
+      { text: "Of Asian descent (possibly Filipino). Enters the dungeon with his sisters and cousins, several of whom survive into later floors.",  reveal: { b: 3, c: 1 } },
+      { text: "Picks the Tigran race. Later admits he regrets it.",                                                                                  reveal: { b: 3, c: 10 } },
+    ],
+    class: [
+      { name: "Swashbuckler",
+        note: "Bonus when fighting alongside other Swashbucklers — Bautista builds a small cooperating party around the synergy.",
+        reveal: { b: 3, c: 10 } },
+    ],
+    stats: [
+      { reveal: { b: 3, c: 1 },  str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "First appears on the Iron Tangle. Tigran race; class still locked." },
+      { reveal: { b: 3, c: 10 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Picks Swashbuckler. Same-class synergy means his pack of relatives builds around the bonus." },
+      { reveal: { b: 5, c: 1 },  str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor 6: thousand-beanie-baby pet army via the Tame spell is fully operational." },
+    ],
+    skills: [
+      { name: "Tame",  desc: "Pacifies / dominates target. Bautista uses it on his less cooperative beanie babies.", reveal: { b: 3, c: 12 } },
+    ],
+    gear: [
+      { name: "Roughly a thousand beanie babies",
+        desc: "Used as combat pets via the Tame spell. Yes, really.",
+        reveal: { b: 3, c: 12 } },
+    ],
+    quirks: [
+      { text: "The beanie-baby thing is not a bit. He has a thousand. He uses them.", reveal: { b: 3, c: 12 } },
+    ],
+  },
+
+  /* ──────────────────────────────── Lucia Mar ──────────────────────────────── */
+  {
+    id: "lucia",
+    role: "crawler",
+    name: "Lucia Mar",
+    epithet: "Child crawler · Royal Court (from Book 5) · terrifying",
+    species: "Earth crawler",
+    firstAppears: { b: 4, c: 1 },
+    bio: [
+      { text: "A young crawler with only a partial grip on reality. Talks to herself and imagines insults that weren't spoken.",     reveal: { b: 4, c: 1 } },
+      { text: "Joins the Royal Court of Princess Donut in Book 5 — Donut personally approves her admission as a 'high honour.'",     reveal: { b: 5, c: 1 } },
+      { text: "Ranks near the very top of the leaderboard for most of the middle books.",                                            reveal: { b: 5, c: 30 } },
+    ],
+    class: [],
+    stats: [
+      { reveal: { b: 4, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "First sighting. Her class isn't on-page yet, but the damage she does suggests she's already specced into reflection." },
+      { reveal: { b: 5, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Joins the Royal Court. The detachment with which she kills is more dangerous than any single stat." },
+      { reveal: { b: 7, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Faction Wars-era. A top-ranked leaderboard fixture." },
+    ],
+    skills: [
+      { name: "Damage reflection",  desc: "Powerful reflexive damage on attackers. Among the reasons engaging her in melee is a mistake.", reveal: { b: 4, c: 30 } },
+    ],
+    gear: [],
+    quirks: [
+      { text: "Kills casually. The detachment is the most disturbing part.",                                                  reveal: { b: 4, c: 1 } },
+      { text: "Loyal to Donut once admitted to the Court; the rest of the alliance is, at best, conditional.",                reveal: { b: 5, c: 10 } },
+    ],
+  },
+
+  /* ──────────────────────────────── Hekla ──────────────────────────────── */
+  {
+    id: "hekla",
+    role: "crawler",
+    name: "Hekla",
+    epithet: "Antagonist crawler · Earther faction",
+    species: "Earth crawler (Iceland)",
+    firstAppears: { b: 5, c: 1 },
+    bio: [
+      { text: "Plays a long game against Carl and Donut — tries to bait Carl into attacking first so she can retaliate inside the rules.", reveal: { b: 5, c: 30 } },
+      { text: "Carl picks her plan apart and reacts calmly; the manoeuvre ends with Hekla's own death rather than Carl's.",                reveal: { b: 5, c: 50 } },
+    ],
+    class: [],
+    stats: [
+      { reveal: { b: 5, c: 1 },  str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Hunting Grounds-era antagonist. High enough on the leaderboard to plausibly threaten Carl in single combat — until she actually tries." },
+      { reveal: { b: 5, c: 50 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Plan goes wrong. Stats no longer applicable." },
+    ],
+    skills: [],
+    gear: [],
+    quirks: [
+      { text: "Confident, methodical, and ultimately too clever by half.", reveal: { b: 5, c: 50 } },
+    ],
+  },
+
+  /* ──────────────────────────────── Prepotente ──────────────────────────────── */
+  {
+    id: "prepotente",
+    role: "crawler",
+    name: "Prepotente",
+    epithet: "Talking goat · sometime antagonist · 'best friend' of Carl (in his own head)",
+    species: "Sapient goat (later a bipedal goat-humanoid)",
+    firstAppears: { b: 3, c: 1 },
+    bio: [
+      { text: "Bursts onto the scene in Book 3 as a haughty, nasally-accented minor antagonist.",                                                                          reveal: { b: 3, c: 1 } },
+      { text: "By Book 5, re-emerges as a bipedal goat-humanoid 'profane crawler' covered in satanic tattoos. Has decided that Carl is his best friend. Carl does not know.", reveal: { b: 5, c: 1 } },
+      { text: "Exploits a weakness in the Floor-7 starting room with sponsor-supplied items, causing the entire floor to crumble to dust and dumping every crawler into the next stairwell.", reveal: { b: 6, c: 30 } },
+    ],
+    class: [],
+    stats: [
+      { reveal: { b: 3, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Floor-3 antagonist. Goat-shaped at this point. More annoying than dangerous." },
+      { reveal: { b: 5, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Re-emerges as a bipedal goat-humanoid 'profane crawler' covered in satanic tattoos. Now genuinely dangerous." },
+      { reveal: { b: 6, c: 30 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Breaks Floor 7 in act one. The kind of stat sheet you only get from sponsorship rather than discipline." },
+    ],
+    skills: [],
+    gear: [],
+    quirks: [
+      { text: "How does a goat break a floor? By being Prepotente.", reveal: { b: 6, c: 30 } },
+    ],
+  },
+
+  /* ──────────────────────────────── Zev (NPC) ──────────────────────────────── */
+  {
+    id: "zev",
+    role: "npc",
+    name: "Zev",
+    epithet: "Borant Corporation PR agent assigned to Carl and Donut",
+    species: "Borant employee",
+    firstAppears: { b: 2, c: 1 },
+    bio: [
+      { text: "Carl and Donut's official Borant PR liaison. Manages sponsors, public appearances, and merchandising; serves a different master than Mordecai.",  reveal: { b: 2, c: 1 } },
+      { text: "Working relationship with Mordecai is complicated by the fact that they answer to different masters with different goals.",                       reveal: { b: 3, c: 1 } },
+    ],
+    class: [],
+    stats: [
+      { reveal: { b: 2, c: 1 }, str: null, con: null, dex: null, int: null, wis: null, cha: null,
+        note: "Borant PR agent, not a crawler. The combat-stat sheet doesn't apply; her metric is sponsorship dollars and brand safety." },
+    ],
+    skills: [],
+    gear: [],
+    quirks: [],
+  },
+];
+
+</script>
+<script>
+/* Floors of the World Dungeon — 18 total in canon. One entry per floor.
+
+   Required fields:
+     n             int        floor number (1-indexed)
+     name          string     floor's in-canon name
+     biome         string     one-paragraph mood/biome description
+     firstAppears  {b,c}      when the floor itself is first revealed on-page
+     locations     [ {name, desc, x, y, type, reveal: {b,c}} ]
+                              x,y are coordinates on a 100×50 viewBox the map
+                              renderer uses. type is one of:
+                                spawn      — party's entry point
+                                saferoom   — Bopca-run rest stop
+                                shop       — vendor / apothecary
+                                npc        — friendly named character
+                                city       — settlement / faction stronghold
+                                ruins      — abandoned / hostile zone
+                                boss       — boss arena / mini-boss site
+                                event      — set-piece, contest, ceremony
+                                mythic     — rumoured / legendary / fogged
+                                stairwell  — drop to next floor
+                                exit       — multi-exit / portal cluster
+     path          [ {loc, reveal: {b,c}} ]
+                              Ordered list of location names the party visits.
+                              Renderer draws a dashed System-blue line through
+                              points whose reveal has fired so far.
+
+   Optional:
+     placeholder   bool       if true, floor is locked / fogged in UI
+
+   Sources: dungeon-crawler-carl.fandom.com and crawlerscookbook.com.
+*/
+window.DCC = window.DCC || {};
+window.DCC.floors = [
+
+  /* ─────────── Floor 1: Tutorial Grid ─────────── */
+  {
+    n: 1,
+    name: "The First Floor (Tutorial)",
+    biome: "A giant square grid of halls and tunnels, each square holding four neighbourhoods with their own area-specific mobs and bosses. Safe rooms appear every few miles as fast-food restaurants and rest areas teleported from Earth's surface — a Peruvian Taco Bell, an Alabama Waffle House, a DMV waiting room. The dungeon's most lethal tutorial.",
+    firstAppears: { b: 1, c: 1 },
+    locations: [
+      { name: "Carl's start point",         desc: "A Seattle apartment that became a dungeon door at 2:23 AM Pacific on January 3rd.",     x: 12, y: 12, type: "spawn",     reveal: { b: 1, c: 1 } },
+      { name: "Mordecai's tutorial guild",  desc: "Where Carl and Donut are assigned a guide. Mordecai doesn't open the door fast enough.", x: 30, y: 22, type: "npc",       reveal: { b: 1, c: 2 } },
+      { name: "Peruvian Taco Bell saferoom", desc: "Class picks, gear, healing. Smells like a Peruvian Taco Bell.",                          x: 50, y: 30, type: "saferoom",  reveal: { b: 1, c: 4 } },
+      { name: "Hobgoblin hold-out",         desc: "Where a Hobgoblin hands over (involuntarily) his oversized revolver.",                    x: 25, y: 40, type: "boss",      reveal: { b: 1, c: 8 } },
+      { name: "Cockroach warren",           desc: "The mob faction that adopts Carl. Filthy, loyal, and outnumbers the floor.",              x: 70, y: 35, type: "city",      reveal: { b: 1, c: 10 } },
+      { name: "Alabama Waffle House",       desc: "Saferoom #2. Hash browns are infinite. So are the staff's questions.",                    x: 80, y: 20, type: "saferoom",  reveal: { b: 1, c: 14 } },
+      { name: "Floor-1 stairwell",          desc: "Drops crawlers to the second tutorial level.",                                            x: 92, y: 40, type: "stairwell", reveal: { b: 1, c: 45 } },
+    ],
+    path: [
+      { loc: "Carl's start point",         reveal: { b: 1, c: 1 } },
+      { loc: "Mordecai's tutorial guild",  reveal: { b: 1, c: 2 } },
+      { loc: "Peruvian Taco Bell saferoom", reveal: { b: 1, c: 4 } },
+      { loc: "Hobgoblin hold-out",         reveal: { b: 1, c: 8 } },
+      { loc: "Cockroach warren",           reveal: { b: 1, c: 10 } },
+      { loc: "Alabama Waffle House",       reveal: { b: 1, c: 14 } },
+      { loc: "Floor-1 stairwell",          reveal: { b: 1, c: 45 } },
+    ],
+  },
+
+  /* ─────────── Floor 2: Final tutorial ─────────── */
+  {
+    n: 2,
+    name: "The Second Floor (Final Tutorial)",
+    biome: "Another grid-like network of passages and tunnels, but split into unconnected regional sections — crawlers from China and the USA literally cannot meet inside the dungeon here. The last tutorial floor before classes and races are picked.",
+    firstAppears: { b: 1, c: 50 },
+    locations: [
+      { name: "Regional spawn (Seattle group)", desc: "Carl and Donut spawn here; the Chinese-language map is a region away.",            x: 15, y: 25, type: "spawn",     reveal: { b: 1, c: 50 } },
+      { name: "Bugaboo lairs",                  desc: "Floor 2's signature mob; Mordecai shapeshifts into a bugaboo-like form on this floor.", x: 38, y: 38, type: "boss",      reveal: { b: 1, c: 52 } },
+      { name: "Pet-bond reward room",           desc: "Where Donut adopts Mongo from his hatching egg, just before the floor collapses.",  x: 60, y: 18, type: "event",     reveal: { b: 1, c: 52 } },
+      { name: "Stairwell to Floor 3",           desc: "End-of-tutorial transition; the show officially goes live next floor.",            x: 88, y: 35, type: "stairwell", reveal: { b: 1, c: 53 } },
+    ],
+    path: [
+      { loc: "Regional spawn (Seattle group)", reveal: { b: 1, c: 50 } },
+      { loc: "Bugaboo lairs",                  reveal: { b: 1, c: 52 } },
+      { loc: "Pet-bond reward room",           reveal: { b: 1, c: 52 } },
+      { loc: "Stairwell to Floor 3",           reveal: { b: 1, c: 53 } },
+    ],
+  },
+
+  /* ─────────── Floor 3: The Over City ─────────── */
+  {
+    n: 3,
+    name: "The Over City",
+    biome: "Roughly 300,000 km² of villages threaded through vast abandoned urban ruins. Presented as outdoors, but the whole floor exists inside a dormant volcano. According to in-universe myth, a monstrous entity called Scolopendra at the volcano's base released a nine-tier attack — the Cataclysm — that ended the city above; the survivors' descendants populate the villages and the ruins crawl with hostile mobs.",
+    firstAppears: { b: 2, c: 1 },
+    locations: [
+      { name: "Class / race selection", desc: "Floor 3 is where Carl picks Primal/Compensated Anarchist and Donut picks Former Child Actor.", x: 25, y: 15, type: "event",     reveal: { b: 2, c: 1 } },
+      { name: "Allied villages",        desc: "Friendly NPC settlements scattered through the floor; sponsors operate out of these.",         x: 50, y: 28, type: "city",      reveal: { b: 2, c: 6 } },
+      { name: "Hostile ruins",          desc: "Crumbling urban zones overrun by mob types unique to the floor.",                               x: 70, y: 40, type: "ruins",     reveal: { b: 2, c: 10 } },
+      { name: "Scolopendra's pit",      desc: "At the volcano's base, deep below the city. Subject of every legend on the floor.",             x: 50, y: 45, type: "mythic",    reveal: { b: 2, c: 14 } },
+      { name: "Floor-3 stairwell",      desc: "Drops crawlers into the Iron Tangle's outer rings.",                                             x: 88, y: 15, type: "stairwell", reveal: { b: 2, c: 45 } },
+    ],
+    path: [
+      { loc: "Class / race selection", reveal: { b: 2, c: 1 } },
+      { loc: "Allied villages",        reveal: { b: 2, c: 6 } },
+      { loc: "Hostile ruins",          reveal: { b: 2, c: 10 } },
+      { loc: "Floor-3 stairwell",      reveal: { b: 2, c: 45 } },
+    ],
+  },
+
+  /* ─────────── Floor 4: The Iron Tangle ─────────── */
+  {
+    n: 4,
+    name: "The Iron Tangle",
+    biome: "Thousands of interconnected subway tunnels, each with its own colour designation and one or more trains running in a loop. Imagine a target with 436 concentric rings — each ring is a station number. Ring 10 is the Trainyard ring; from there colour-coded trains travel inward, and ring 436 is the bullseye in the centre. Transfer stations let crawlers jump between lines.",
+    firstAppears: { b: 3, c: 1 },
+    locations: [
+      { name: "Outer ring boarding (Ring 1)", desc: "Where most crawlers spawn onto the floor.",                                     x: 12, y: 25, type: "spawn",     reveal: { b: 3, c: 1 } },
+      { name: "Ring 10 — the Trainyards",     desc: "Multiple train yards. Where colour-coded trains start their inward runs.",      x: 28, y: 25, type: "city",      reveal: { b: 3, c: 6 } },
+      { name: "Transfer stations",            desc: "Jump points between colour lines. Critical and often contested.",              x: 42, y: 38, type: "npc",       reveal: { b: 3, c: 12 } },
+      { name: "Brain-worm sleeper cars",      desc: "Cars overrun with cerebral parasites. Easy to board, hard to leave.",          x: 60, y: 14, type: "boss",      reveal: { b: 3, c: 18 } },
+      { name: "Ring 436 — the bullseye",      desc: "Floor's centre; the inward end of the entire transit pattern.",                x: 50, y: 25, type: "event",     reveal: { b: 3, c: 40 } },
+      { name: "Floor-4 stairwell",            desc: "Reached at the centre; exits to the Bubbles.",                                  x: 88, y: 25, type: "stairwell", reveal: { b: 3, c: 55 } },
+    ],
+    path: [
+      { loc: "Outer ring boarding (Ring 1)", reveal: { b: 3, c: 1 } },
+      { loc: "Ring 10 — the Trainyards",     reveal: { b: 3, c: 6 } },
+      { loc: "Transfer stations",            reveal: { b: 3, c: 12 } },
+      { loc: "Brain-worm sleeper cars",      reveal: { b: 3, c: 18 } },
+      { loc: "Ring 436 — the bullseye",      reveal: { b: 3, c: 40 } },
+      { loc: "Floor-4 stairwell",            reveal: { b: 3, c: 55 } },
+    ],
+  },
+
+  /* ─────────── Floor 5: The Bubbles ─────────── */
+  {
+    n: 5,
+    name: "The Bubbles",
+    biome: "Over 4,000 castles, each containing a single stairwell. Every bubble is a self-contained world divided into four quadrants — Land, Sea, Air, and Subterranean. Each quadrant houses its own castle. For the bubble's stairwell to open, all four castles must fall. Carl ends up leading roughly 150 under-levelled crawlers across one such bubble in fifteen days.",
+    firstAppears: { b: 4, c: 1 },
+    locations: [
+      { name: "Land castle",         desc: "Surface quadrant; where most ground-bound crawlers approach first.",                    x: 25, y: 38, type: "boss",      reveal: { b: 4, c: 2 } },
+      { name: "Sea castle",          desc: "Submerged quadrant. Donut goes in the water here. She has not forgiven Carl for it.",   x: 75, y: 38, type: "boss",      reveal: { b: 4, c: 8 } },
+      { name: "Air castle",          desc: "Sky quadrant; reachable only by flight or vertical engineering.",                       x: 25, y: 12, type: "boss",      reveal: { b: 4, c: 18 } },
+      { name: "Subterranean castle", desc: "Deep-tunnel quadrant; usually the last one taken because it's the slowest to reach.",   x: 75, y: 12, type: "boss",      reveal: { b: 4, c: 30 } },
+      { name: "Central stairwell",   desc: "Sealed until all four castles in the bubble fall.",                                     x: 50, y: 25, type: "stairwell", reveal: { b: 4, c: 50 } },
+    ],
+    path: [
+      { loc: "Land castle",         reveal: { b: 4, c: 2 } },
+      { loc: "Sea castle",          reveal: { b: 4, c: 8 } },
+      { loc: "Air castle",          reveal: { b: 4, c: 18 } },
+      { loc: "Subterranean castle", reveal: { b: 4, c: 30 } },
+      { loc: "Central stairwell",   reveal: { b: 4, c: 50 } },
+    ],
+  },
+
+  /* ─────────── Floor 6: The Hunting Grounds ─────────── */
+  {
+    n: 6,
+    name: "The Hunting Grounds",
+    biome: "The floor opens with a 30-hour grace period during which the hunters are trapped inside the city of Zockau. Once it expires, hunters can leave and pursue crawlers. There are 2,344 different exits leading down to the seventh floor — getting out is the whole game. The Butcher's Masquerade event runs on this floor, and class specialisations (like Carl's Agent Provocateur) are unlocked here.",
+    firstAppears: { b: 5, c: 1 },
+    locations: [
+      { name: "Zockau (hunters' staging city)", desc: "Hunters are quarantined here for the first 30 hours. The countdown is the floor.",  x: 25, y: 22, type: "city",      reveal: { b: 5, c: 1 } },
+      { name: "Class-spec halls",               desc: "Where Carl picks up Agent Provocateur.",                                            x: 40, y: 12, type: "event",     reveal: { b: 5, c: 5 } },
+      { name: "Pet show grounds",               desc: "Mongo loses to Garret (owned by Tserendolgor). Donut files 214 complaints.",        x: 55, y: 8,  type: "event",     reveal: { b: 5, c: 20 } },
+      { name: "Butcher's Masquerade hall",      desc: "The floor's headline event — a high-society celebrity gala where Donut headlines.", x: 72, y: 18, type: "event",     reveal: { b: 5, c: 25 } },
+      { name: "Hunters' deployment zones",      desc: "Where hunters disperse after the grace period ends.",                                x: 55, y: 38, type: "boss",      reveal: { b: 5, c: 35 } },
+      { name: "Exits to Floor 7 (×2,344)",      desc: "Scattered around the floor's perimeter; finding the right one is the goal.",       x: 88, y: 30, type: "exit",      reveal: { b: 5, c: 50 } },
+    ],
+    path: [
+      { loc: "Zockau (hunters' staging city)", reveal: { b: 5, c: 1 } },
+      { loc: "Class-spec halls",               reveal: { b: 5, c: 5 } },
+      { loc: "Pet show grounds",               reveal: { b: 5, c: 20 } },
+      { loc: "Butcher's Masquerade hall",      reveal: { b: 5, c: 25 } },
+      { loc: "Hunters' deployment zones",      reveal: { b: 5, c: 35 } },
+      { loc: "Exits to Floor 7 (×2,344)",      reveal: { b: 5, c: 50 } },
+    ],
+  },
+
+  /* ─────────── Floor 7: Glass Tunnels (broken early) ─────────── */
+  {
+    n: 7,
+    name: "Glass-Tunnel Race (collapsed)",
+    biome: "Designed as a giant race through glassy tunnels. Prepotente — using sponsor-supplied items — exploits a structural weakness in the starting room, causing the entire floor to crumble to dust and dumping every crawler into the seventh-floor stairwell in preparation for Floor 8.",
+    firstAppears: { b: 6, c: 1 },
+    locations: [
+      { name: "Starting chamber",            desc: "Where Prepotente cracks the floor open. The remainder of the level never happens.", x: 22, y: 25, type: "spawn",     reveal: { b: 6, c: 1 } },
+      { name: "Glass tunnels (rumoured)",    desc: "The race course nobody ran. The floor was supposed to be a sprint.",                  x: 60, y: 30, type: "mythic",    reveal: { b: 6, c: 5 } },
+      { name: "Forced descent into Floor 8", desc: "Falling dust dumps every crawler down. The next floor begins early.",                 x: 85, y: 35, type: "stairwell", reveal: { b: 6, c: 10 } },
+    ],
+    path: [
+      { loc: "Starting chamber",            reveal: { b: 6, c: 1 } },
+      { loc: "Forced descent into Floor 8", reveal: { b: 6, c: 10 } },
+    ],
+  },
+
+  /* ─────────── Floor 8: Earth Replica + Deck Master ─────────── */
+  {
+    n: 8,
+    name: "Earth Replica · Deck-Master Card Battles",
+    biome: "A replica of Earth in the weeks before the Collapse. Crawlers pick a globe location to drop into; combat is mediated by a card-battle system with one party member acting as Deck Master. Donut volunteers — she was born for leadership positions.",
+    firstAppears: { b: 6, c: 12 },
+    locations: [
+      { name: "Globe-selection chamber", desc: "Where you pick your landing point. Carl protests; Donut picks Cuba anyway.",             x: 22, y: 18, type: "event",     reveal: { b: 6, c: 12 } },
+      { name: "El Capitolio, Havana",    desc: "Donut's pick. The party lands here. Whether it was the right call is 'unresolved.'",     x: 45, y: 28, type: "spawn",     reveal: { b: 6, c: 14 } },
+      { name: "Card-battle arena",       desc: "Where Donut deck-masters using Alpha Carl, Raul, Lazarus, and assorted captured creatures.", x: 70, y: 25, type: "boss",      reveal: { b: 6, c: 20 } },
+      { name: "Floor-8 stairwell",       desc: "Exits into the Faction Wars on Floor 9.",                                                 x: 88, y: 40, type: "stairwell", reveal: { b: 6, c: 55 } },
+    ],
+    path: [
+      { loc: "Globe-selection chamber", reveal: { b: 6, c: 12 } },
+      { loc: "El Capitolio, Havana",    reveal: { b: 6, c: 14 } },
+      { loc: "Card-battle arena",       reveal: { b: 6, c: 20 } },
+      { loc: "Floor-8 stairwell",       reveal: { b: 6, c: 55 } },
+    ],
+  },
+
+  /* ─────────── Floor 9: Faction Wars ─────────── */
+  {
+    n: 9,
+    name: "Faction Wars",
+    biome: "A Dungeon Crawler World tradition: nine Syndicate-sponsored factions battle for thirty days to capture Castle Larracos at the centre of the map. This season is unprecedented — NPCs form a 10th faction for the first time in dungeon history. Carl's battle cry: 'Fuck the cheese sticks!'",
+    firstAppears: { b: 7, c: 1 },
+    locations: [
+      { name: "Carl's command tent",       desc: "Where the plan 'so dangerous, so insane' is drafted, off-screen from his friends.",  x: 12, y: 12, type: "spawn",     reveal: { b: 7, c: 1 } },
+      { name: "Sponsored faction camps (×9)", desc: "Team headquarters scattered around the perimeter — corporations, governments, all in.", x: 30, y: 8,  type: "boss",      reveal: { b: 7, c: 1 } },
+      { name: "NPC 10th-faction redoubt",  desc: "Unprecedented in dungeon history: NPCs assemble into their own faction.",            x: 30, y: 42, type: "npc",       reveal: { b: 7, c: 10 } },
+      { name: "Castle Larracos",           desc: "The objective. Hold it and you win the floor.",                                       x: 55, y: 25, type: "event",     reveal: { b: 7, c: 1 } },
+      { name: "Floor-9 stairwell",         desc: "Reached only after Larracos is taken. Drops to Floor 10.",                            x: 88, y: 25, type: "stairwell", reveal: { b: 7, c: 55 } },
+    ],
+    path: [
+      { loc: "Carl's command tent",      reveal: { b: 7, c: 1 } },
+      { loc: "Sponsored faction camps (×9)", reveal: { b: 7, c: 6 } },
+      { loc: "NPC 10th-faction redoubt", reveal: { b: 7, c: 10 } },
+      { loc: "Castle Larracos",          reveal: { b: 7, c: 40 } },
+      { loc: "Floor-9 stairwell",        reveal: { b: 7, c: 55 } },
+    ],
+  },
+
+  /* ─────────── Floor 10+: Book 8 territory ─────────── */
+  {
+    n: 10,
+    name: "Floor 10 (Book 8 territory)",
+    biome: "Begins with Carl's 'so dangerous, so insane' plan that he won't even share with his friends. Details fan-curated as the book continues to be read; this is one to fill in carefully.",
+    firstAppears: { b: 8, c: 1 },
+    locations: [
+      { name: "Floor-10 entry", desc: "Drop point at the end of the Faction Wars stairwell.", x: 20, y: 25, type: "spawn", reveal: { b: 8, c: 1 } },
+    ],
+    path: [
+      { loc: "Floor-10 entry", reveal: { b: 8, c: 1 } },
+    ],
+  },
+
+  /* ─────────── Floors 11–18: locked / unreached on-page ─────────── */
+  { n: 11, name: "Floor 11 — locked", biome: "Mordecai reached this floor in his prior season. Otherwise unknown to current crawlers.", firstAppears: { b: 8, c: 60 }, placeholder: true, locations: [], path: [] },
+  { n: 12, name: "Floor 12 — locked", biome: "", firstAppears: { b: 8, c: 60 }, placeholder: true, locations: [], path: [] },
+  { n: 13, name: "Floor 13 — locked", biome: "", firstAppears: { b: 8, c: 60 }, placeholder: true, locations: [], path: [] },
+  { n: 14, name: "Floor 14 — locked", biome: "", firstAppears: { b: 8, c: 60 }, placeholder: true, locations: [], path: [] },
+  { n: 15, name: "Floor 15 — locked", biome: "", firstAppears: { b: 8, c: 60 }, placeholder: true, locations: [], path: [] },
+  { n: 16, name: "Floor 16 — locked", biome: "", firstAppears: { b: 8, c: 60 }, placeholder: true, locations: [], path: [] },
+  { n: 17, name: "Floor 17 — locked", biome: "", firstAppears: { b: 8, c: 60 }, placeholder: true, locations: [], path: [] },
+  { n: 18, name: "Floor 18 — locked", biome: "The deepest floor. Endgame, by definition.", firstAppears: { b: 8, c: 60 }, placeholder: true, locations: [], path: [] },
+];
+
+</script>
+<script>
+/* Bestiary — monsters, mobs, and notable NPC creatures.
+
+   Required fields:
+     name    string        creature / NPC name
+     type    string        short classification ("Common mob", "Boss", "Faction NPC", etc.)
+     floor   int | string  floor number, or "—" / "all" for non-floor-specific
+     note    string        one-sentence sighting note, no foreshadowing past reveal
+     reveal  {b,c}         book + chapter when first seen on-page
+*/
+window.DCC = window.DCC || {};
+window.DCC.bestiary = [
+
+  /* ─── Floor 1 ─── */
+  { name: "Goblin",                       type: "Common mob",          floor: 1, note: "Floor-1 starter trash. Lethal in groups, embarrassing solo. Carl's first kill is one of these, stomped barefoot.", reveal: { b: 1, c: 2 } },
+  { name: "Hobgoblin",                    type: "Mini-boss flavour",   floor: 1, note: "Carries serious gear, including the oversized revolver Carl ends up with.",                                          reveal: { b: 1, c: 8 } },
+  { name: "Kobold (merchants & mobs)",    type: "NPC + mob",           floor: 1, note: "Some are saferoom proprietors, some are out for blood. The dungeon doesn't label them on sight.",                    reveal: { b: 1, c: 4 } },
+  { name: "Cockroach mob (sapient)",      type: "Faction NPC",         floor: 1, note: "A loyal, filthy sapient mob faction that adopts Carl. They outnumber every other Floor-1 species combined.",         reveal: { b: 1, c: 10 } },
+  { name: "Ralph",                        type: "Named mob",           floor: 1, note: "An enemy Carl crushes with one stomp. The entire dungeon groans on cue.",                                            reveal: { b: 1, c: 14 } },
+  { name: "Bopca (saferoom proprietor)",  type: "Shopkeeper NPC",      floor: 1, note: "Runs the saferoom shop, class selection, and emotional damage. Has Opinions.",                                       reveal: { b: 1, c: 3 } },
+
+  /* ─── Floor 2 ─── */
+  { name: "Bugaboo",                      type: "Common mob",          floor: 2, note: "Rat-like creatures unique to Floor 2. Mordecai's Floor-2 shapeshift form takes after them.",                         reveal: { b: 1, c: 52 } },
+  { name: "Reward-room hatchlings",       type: "Pet egg pool",        floor: 2, note: "Where Donut bonds Mongo. Hatch-ling raptors start at 7 inches.",                                                     reveal: { b: 1, c: 50 } },
+
+  /* ─── Floor 3 — Over City ─── */
+  { name: "Friendly village NPCs",        type: "Faction NPC",         floor: 3, note: "The descendants of the survivors of Scolopendra's Cataclysm. Live in scattered villages; trade and politick.",       reveal: { b: 2, c: 6 } },
+  { name: "Ruined-city mobs",             type: "Common mob",          floor: 3, note: "Hostile creatures that populate the abandoned urban zones outside the friendly villages.",                          reveal: { b: 2, c: 10 } },
+  { name: "Prepotente",                   type: "Named antagonist",    floor: 3, note: "A haughty, nasally-accented talking goat. Minor annoyance on Floor 3. Reappears very differently later.",            reveal: { b: 3, c: 1 } },
+  { name: "Scolopendra",                  type: "Mythic entity",       floor: 3, note: "The volcano-base entity whose nine-tier 'Cataclysm' destroyed the city above. Heard about more than seen.",          reveal: { b: 2, c: 14 } },
+
+  /* ─── Floor 4 — Iron Tangle ─── */
+  { name: "Brain worm",                   type: "Parasite",            floor: 4, note: "Embeds in the host; controls actions. Sleeper-car infestations are common; getting on the wrong train is dangerous.", reveal: { b: 3, c: 18 } },
+  { name: "Train-line mobs (per colour)", type: "Common mob",          floor: 4, note: "Each colour-coded line carries its own mob composition. Boarding mob to be expected at most stops.",                 reveal: { b: 3, c: 6 } },
+  { name: "Transfer-station ambushers",   type: "Mid-tier mob",        floor: 4, note: "Mobs that camp at line transfers — high-value chokepoints, high-value loot.",                                         reveal: { b: 3, c: 12 } },
+
+  /* ─── Floor 5 — Bubbles ─── */
+  { name: "Frenzied gerbils (wave mob)",  type: "Endless-wave swarm",  floor: 5, note: "The AI sends an unlimited wave when Carl refuses to stomp them. He eventually crushes fifty.",                       reveal: { b: 4, c: 30 } },
+  { name: "Bubble shark",                 type: "Sea-castle mob",      floor: 5, note: "Hunts in the submerged quadrants. Donut, regrettably, encounters them at close quarters.",                            reveal: { b: 4, c: 8 } },
+  { name: "Land-castle garrison",         type: "Bosses (per bubble)", floor: 5, note: "Each Land castle has its own boss. Every bubble's roster is different.",                                              reveal: { b: 4, c: 4 } },
+
+  /* ─── Floor 6 — Hunting Grounds ─── */
+  { name: "Hunters (faction)",            type: "Antagonist faction",  floor: 6, note: "Trapped in Zockau for the first 30 hours, then released to pursue crawlers across the entire floor.",                reveal: { b: 5, c: 1 } },
+  { name: "Garret (pet show winner)",     type: "Named NPC pet",       floor: 6, note: "Owned by Tserendolgor. Beat Mongo at the Floor-6 pet show. Donut maintains this was a fix.",                          reveal: { b: 5, c: 20 } },
+  { name: "Masquerade attendees",         type: "High-society NPCs",   floor: 6, note: "The Butcher's Masquerade is the floor's headline event; sponsors, executives, and crawler-celebrities all attend.",  reveal: { b: 5, c: 25 } },
+
+  /* ─── Floor 7 — collapsed early ─── */
+  { name: "Glass-tunnel mobs (theoretical)", type: "Race-course mob",  floor: 7, note: "Would have populated the race course. Prepotente collapses the floor before they meaningfully appear.",              reveal: { b: 6, c: 1 } },
+
+  /* ─── Floor 8 — Earth Replica + card battles ─── */
+  { name: "Alpha Carl",                   type: "Card-deck creature",  floor: 8, note: "A card version of Carl with better hair and a cooler voice. Carl loathes him. Alpha Carl does not care.",            reveal: { b: 6, c: 20 } },
+  { name: "Raul the crab",                type: "Card-deck creature",  floor: 8, note: "In Donut's battle deck. Crab. Plays well.",                                                                            reveal: { b: 6, c: 22 } },
+  { name: "Terrifying giant cat",         type: "Card-deck creature",  floor: 8, note: "Earns Donut's grudging respect (which she will deny). In her deck.",                                                  reveal: { b: 6, c: 22 } },
+  { name: "Lazarus (Uzi Jesus + Asojano)", type: "Card-deck composite", floor: 8, note: "A merged entity in Donut's deck. Genuinely as alarming as the name suggests.",                                        reveal: { b: 6, c: 30 } },
+
+  /* ─── Floor 9 — Faction Wars ─── */
+  { name: "Sponsored-faction soldiers",   type: "Faction army",        floor: 9, note: "Nine sponsored factions. Each fields its own composition and tactics. Thirty days of war.",                          reveal: { b: 7, c: 1 } },
+  { name: "NPC 10th faction",             type: "Unprecedented faction", floor: 9, note: "Dungeon NPCs assemble into their own faction for the first time in the show's history.",                            reveal: { b: 7, c: 10 } },
+  { name: "Castle Larracos garrison",     type: "Boss garrison",       floor: 9, note: "Defends the central castle that's the whole prize. Holds out grimly.",                                                reveal: { b: 7, c: 6 } },
+
+  /* ─── Misc / Cross-floor ─── */
+  { name: "Tummyacher (any floor)",       type: "Recurring named mob", floor: "—", note: "A creature that, on at least one occasion, Mongo swallows whole and then regurgitates. The Tummyacher was fine.", reveal: { b: 4, c: 1 } },
+];
+
+</script>
+<script>
+/* Items, loot, services — anything Crawlers acquire or interact with.
+
+   Required fields:
+     name    string        item name
+     kind    string        short type ("Weapon", "Focus", "Utility", "Service", etc.)
+     floor   int | string  where it's first obtained, or "—" / "all"
+     effect  string        one-line description of what it does / matters
+     reveal  {b,c}         book + chapter when first seen on-page
+     owner   string        one of the crawler ids in data/crawlers.js, or:
+                             "shared"  used by Carl & Donut together
+                             "world"   sold or given to anyone (saferoom shops)
+                             "any"     generic class of item (potions, etc.)
+
+   Optional:
+     stub    bool          true if this entry is approximate / needs canon check
+*/
+window.DCC = window.DCC || {};
+window.DCC.items = [
+
+  /* ─────── Carl's loadout ─────── */
+  { name: "Leather jacket",                          owner: "carl", kind: "Starting clothing",     floor: 1, effect: "What Carl was wearing when the world ended. Loud, durable, and the closest thing he has to armour for the first stretch.",        reveal: { b: 1, c: 1 } },
+  { name: "Heart-print boxer shorts (Bea's choice)", owner: "carl", kind: "Starting clothing",     floor: 1, effect: "Mocked nonstop. Becomes a signature look the alien audience never lets him retire.",                                          reveal: { b: 1, c: 1 } },
+  { name: "Pink Crocs (Bea's, too small)",           owner: "carl", kind: "Footwear",              floor: 1, effect: "Borrowed from his ex-girlfriend. Lost early on Floor 1. Replaced by no shoes ever.",                                            reveal: { b: 1, c: 1 } },
+  { name: "Hobgoblin's hand cannon",                 owner: "carl", kind: "Weapon",                floor: 1, effect: "Comically large revolver looted from a Floor-1 hobgoblin. Loud, slow, devastating.",                                            reveal: { b: 1, c: 8 } },
+  { name: "Enchanted Pedicure Kit of the Sylph",     owner: "carl", kind: "Cursed/blessed buff",   floor: 1, effect: "Renders Carl's feet invulnerable. Trade-off: he can never wear shoes again. The System AI's favourite gift.",                    reveal: { b: 1, c: 10 } },
+  { name: "Unstable Soul Crystal",                   owner: "carl", kind: "Volatile artifact",     floor: 1, effect: "Essentially a ticking bomb Carl carries around for a while before resolving it.",                                                reveal: { b: 1, c: 20 } },
+  { name: "The Dungeon Anarchist's Cookbook",        owner: "carl", kind: "Underground manual",    floor: 4, effect: "Survival guide passed between crawlers. Carl is the 25th holder. Invisible to viewers. Visible to the System AI, with opinions.", reveal: { b: 3, c: 1 } },
+  { name: "Ring of Divine Suffering",                owner: "carl", kind: "Cursed ring",           floor: 4, effect: "Acquired at the Desperado Club. Seems like a punishment. The side effects develop into a major plot thread.",                    reveal: { b: 3, c: 30 } },
+  { name: "Arrow of Enthusiastic Double Gonorrhea",  owner: "carl", kind: "Cursed projectile",     floor: 5, effect: "Projectile that creates enemies at the divine tier. Does exactly what the name suggests.",                                     reveal: { b: 4, c: 30 } },
+  { name: "Enchanted BigBoi Boxers (white w/ hearts)", owner: "carl", kind: "Enchanted clothing",  floor: 9, effect: "Replacement enchanted underwear by Floor 9 — non-magical clothing is no longer available to him.",                              reveal: { b: 7, c: 1 } },
+  { name: "Enchanted Roll of Never-Ending Duct Tape", owner: "carl", kind: "Utility",              floor: 9, effect: "Confirmed Floor-9 loadout item. Used for exactly what you would expect.",                                                       reveal: { b: 7, c: 1 } },
+  { name: "Jug O'Boom",                              owner: "carl", kind: "Weapon",                floor: 9, effect: "An explosive weapon. Compensated-Anarchist diplomacy in a single container.",                                                    reveal: { b: 7, c: 1 } },
+
+  /* ─────── Donut's loadout ─────── */
+  { name: "Enchanted Tiara of a Thousand Lights",   owner: "donut", kind: "Focus (signature)",     floor: 1, effect: "Donut's primary magical focus and signature accessory. Upgraded multiple times across the series.",                            reveal: { b: 1, c: 1 } },
+  { name: "Grooming kit",                            owner: "donut", kind: "Cosmetic",             floor: "all", effect: "Sponsor-supplied. Donut will not enter combat un-groomed.",                                                                 reveal: { b: 1, c: 4 } },
+  { name: "Battle deck (Floor 8)",                   owner: "donut", kind: "Card collection",      floor: 8, effect: "Donut's Deck-Master cards: a seal creature, Raul the crab, a terrifying giant cat, Alpha Carl, and Lazarus (Uzi Jesus + Asojano).", reveal: { b: 6, c: 30 } },
+
+  /* ─────── Mongo ─────── */
+  { name: "Bonded-pet collar",                       owner: "mongo", kind: "Pet tack",             floor: 2, effect: "Marks Donut as his crawler. Required for the bond to take.",                                                                   reveal: { b: 1, c: 50 } },
+  { name: "Mongo's combat saddle",                   owner: "mongo", kind: "Mount tack",           floor: 3, effect: "Made so Donut can ride Mongo. Practical and absolutely ridiculous.",                                                            reveal: { b: 2, c: 30 } },
+
+  /* ─────── Katia ─────── */
+  { name: "Mass-bound equipped gear",                owner: "katia", kind: "Adaptive gear",        floor: 3, effect: "Whatever Katia is wearing gets folded into her Doppelgänger mass-pool. Loadout reshapes when she does.",                       reveal: { b: 2, c: 15 } },
+
+  /* ─────── Imani ─────── */
+  { name: "Obsidian Butterfly wings (racial)",       owner: "imani", kind: "Racial gear",          floor: 3, effect: "Imani's Floor-3 race grants flight; her wings also impart healing-buffs.",                                                     reveal: { b: 2, c: 5 } },
+
+  /* ─────── Bautista ─────── */
+  { name: "Beanie babies (~1,000)",                  owner: "bautista", kind: "Pet collection",    floor: 4, effect: "Used in combat via Bautista's Tame spell. Yes, really.",                                                                       reveal: { b: 3, c: 12 } },
+
+  /* ─────── Shared (Carl + Donut, & party) ─────── */
+  { name: "Mordecai's contract (game-guide)",        owner: "shared", kind: "Service contract",     floor: "—",   effect: "On-demand veteran advice from a former crawler. Charged by the call.",                                                  reveal: { b: 1, c: 2 } },
+  { name: "Saferoom suite (Carl & Donut's quarters)", owner: "shared", kind: "Lodging upgrade",     floor: "all", effect: "Upgraded living quarters that grow with their crawler points. Cooks, baths, the works.",                                  reveal: { b: 2, c: 14 } },
+
+  /* ─────── World / open-market ─────── */
+  { name: "Saferoom Bopca shop",                     owner: "world", kind: "Service",              floor: "all", effect: "Class picks, gear, healing — between-fight respite. Every saferoom has one.",                                              reveal: { b: 1, c: 3 } },
+  { name: "Health potion (generic)",                 owner: "world", kind: "Consumable",           floor: "all", effect: "Drink to recover HP. Tiers improve as floors progress.",                                                                  reveal: { b: 1, c: 3 } },
+  { name: "Stamina potion (generic)",                owner: "world", kind: "Consumable",           floor: "all", effect: "Refills stamina between fights. Standard everywhere.",                                                                   reveal: { b: 1, c: 3 } },
+  { name: "Mana potion (generic)",                   owner: "world", kind: "Consumable",           floor: "all", effect: "Tops casters up. Donut runs through them.",                                                                                reveal: { b: 1, c: 6 } },
+  { name: "Sponsorship box (variable contents)",     owner: "world", kind: "Reward",               floor: "all", effect: "Dropped by viewer-sponsors. Contents vary wildly; some boxes are series-defining gifts.",                                  reveal: { b: 1, c: 14 } },
+  { name: "Enhanced Pet Biscuit",                    owner: "world", kind: "One-time consumable",  floor: 1,     effect: "Eaten by Donut on Floor 1. She melted into goo and re-emerged sapient. Probably do not feed to non-pets.",                  reveal: { b: 1, c: 3 } },
+];
+
+</script>
+<!-- BUNDLED_DATA_END --><script>
+/* ------------------------------------------------------------------
+   DCC Field Guide — runtime
+   Loads data assigned by data/*.js to window.DCC and renders the
+   spoiler-gated UI.
+------------------------------------------------------------------ */
+(function () {
+  const DCC = window.DCC || {};
+  const required = ["books", "crawlers", "floors", "bestiary", "items"];
+  const missing = required.filter(k => !Array.isArray(DCC[k]));
+  if (missing.length) {
+    document.getElementById("dataError").style.display = "block";
+    document.getElementById("dataError").innerHTML +=
+      `<br><br>Missing data sections: <b>${missing.join(", ")}</b>.`;
+    // Still attempt to render with whatever loaded.
+  }
+
+  const DATA = {
+    books:     DCC.books     || [{ n: 1, title: "Book 1", chapters: 50 }],
+    crawlers:  DCC.crawlers  || [],
+    floors:    DCC.floors    || [],
+    bestiary:  DCC.bestiary  || [],
+    items:     DCC.items     || [],
+  };
+
+  /* ---------------- progress + storage ---------------- */
+  const LS_KEY = "dcc-field-guide:progress";
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && p.book && p.chapter) return p;
+      }
+    } catch (e) {}
+    return { book: 1, chapter: 1 };
+  }
+  function saveProgress(p) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(p)); } catch (e) {}
+  }
+  let progress = loadProgress();
+
+  /* ---------------- reveal predicate ---------------- */
+  function revealedAt(er, now) {
+    now = now || progress;
+    if (!er) return true;
+    if (er.b < now.book) return true;
+    if (er.b > now.book) return false;
+    return er.c <= now.chapter;
+  }
+  function entryRevealed(e) { return revealedAt(e.firstAppears || e.reveal); }
+  function filterRevealed(arr) { return (arr || []).filter(entryRevealed); }
+  function filterSubRevealed(arr) { return (arr || []).filter(x => revealedAt(x.reveal)); }
+
+  /* ---------------- gate wiring ---------------- */
+  const bookSel  = document.getElementById("bookSel");
+  const chSlider = document.getElementById("chSlider");
+  const chLabel  = document.getElementById("chLabel");
+  const posLabel = document.getElementById("posLabel");
+
+  DATA.books.forEach(b => {
+    const opt = document.createElement("option");
+    opt.value = b.n;
+    opt.textContent = `Book ${b.n} — ${b.title}${b.placeholder ? " (locked)" : ""}`;
+    if (b.placeholder) opt.disabled = true;
+    bookSel.appendChild(opt);
+  });
+
+  function syncGate() {
+    bookSel.value = String(progress.book);
+    const book = DATA.books.find(b => b.n === progress.book) || DATA.books[0];
+    chSlider.min = 1;
+    chSlider.max = book.chapters || 1;
+    if (progress.chapter > chSlider.max) progress.chapter = chSlider.max;
+    chSlider.value = progress.chapter;
+    chLabel.textContent = `Ch ${progress.chapter} / ${book.chapters}`;
+    posLabel.textContent = `B${progress.book} · Ch ${progress.chapter}`;
+  }
+  bookSel.addEventListener("change", () => {
+    progress.book = Number(bookSel.value);
+    progress.chapter = 1;
+    saveProgress(progress); syncGate(); renderAll();
+  });
+  chSlider.addEventListener("input", () => {
+    progress.chapter = Number(chSlider.value);
+    saveProgress(progress); syncGate(); renderAll();
+  });
+  syncGate();
+
+  /* ---------------- tabs ---------------- */
+  const tabs = document.getElementById("tabs");
+  tabs.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-tab]");
+    if (!btn) return;
+    for (const b of tabs.querySelectorAll("button")) b.classList.toggle("active", b === btn);
+    for (const p of document.querySelectorAll("section.panel"))
+      p.classList.toggle("active", p.id === "panel-" + btn.dataset.tab);
+  });
+
+  /* ---------------- crawlers ---------------- */
+  const crawlerGrid   = document.getElementById("crawlerGrid");
+  const crawlerDetail = document.getElementById("crawlerDetail");
+  let currentCrawlerId = null;
+
+  const ROLE_LABEL = {
+    crawler:   "Crawlers",
+    companion: "Companions &amp; pets",
+    npc:       "Guides &amp; NPCs",
+  };
+  const ROLE_ORDER = ["crawler", "companion", "npc"];
+
+  function renderCrawlers() {
+    const visible = filterRevealed(DATA.crawlers);
+    crawlerGrid.innerHTML = "";
+    if (!visible.length) {
+      crawlerGrid.innerHTML = `<div class="empty">No-one met yet. Push the slider forward.</div>`;
+      crawlerDetail.innerHTML = ""; return;
+    }
+    /* Group by role, preserving in-file order within each role. */
+    const groups = { crawler: [], companion: [], npc: [], other: [] };
+    for (const c of visible) {
+      (groups[c.role || "other"] || groups.other).push(c);
+    }
+    for (const role of ROLE_ORDER.concat(["other"])) {
+      const list = groups[role];
+      if (!list || !list.length) continue;
+      const header = document.createElement("h3");
+      header.className = "cast-section";
+      header.innerHTML = ROLE_LABEL[role] || role;
+      crawlerGrid.appendChild(header);
+      for (const c of list) {
+        const div = document.createElement("div");
+        div.className = "card"; div.dataset.id = c.id;
+        div.innerHTML = `
+          <h3>${escapeHtml(c.name)}</h3>
+          <div class="epithet">${escapeHtml(c.epithet || "")}</div>
+          <div class="meta">First seen :: B${c.firstAppears.b} · Ch ${c.firstAppears.c}</div>`;
+        div.addEventListener("click", () => { currentCrawlerId = c.id; renderCrawlerDetail(); });
+        crawlerGrid.appendChild(div);
+      }
+    }
+    renderCrawlerDetail();
+  }
+
+  /* Per-crawler avatar colour + initial. Avoids needing portrait artwork. */
+  const AVATAR_COLORS = {
+    carl:       "#b3261e",
+    donut:      "#c89538",
+    mongo:      "#2e7d32",
+    mordecai:   "#1864c8",
+    katia:      "#5c4628",
+    samantha:   "#7b5fa6",
+    imani:      "#d97706",
+    bautista:   "#0e766e",
+    lucia:      "#6e1612",
+    hekla:      "#2a5d8b",
+    prepotente: "#222",
+    zev:        "#6e6960",
+  };
+  function avatarFor(c) {
+    const color = AVATAR_COLORS[c.id] || "#5c4628";
+    const initial = (c.name || "?").trim().charAt(0).toUpperCase();
+    return `<div class="avatar" style="background:${color};">${escapeHtml(initial)}</div>`;
+  }
+
+  /* Stat hex: shows a value or a "?" placeholder. The character's highest
+     declared stat gets the "standout" tint. */
+  function statHex(key, label, val, max) {
+    if (val == null) {
+      return `<div class="hex unknown"><span class="k">${label}</span><span class="v">?</span></div>`;
+    }
+    const standout = (val === max) ? " standout" : "";
+    return `<div class="hex${standout}"><span class="k">${label}</span><span class="v">${val}</span></div>`;
+  }
+
+  function renderCrawlerDetail() {
+    const visible = filterRevealed(DATA.crawlers);
+    if (!visible.length) { crawlerDetail.innerHTML = ""; return; }
+    if (!visible.find(c => c.id === currentCrawlerId)) currentCrawlerId = visible[0].id;
+    const c = DATA.crawlers.find(x => x.id === currentCrawlerId);
+    const bio    = filterSubRevealed(c.bio);
+    const klass  = filterSubRevealed(c.class);
+    const skills = filterSubRevealed(c.skills);
+    const gear   = filterSubRevealed(c.gear);
+    const quirks = filterSubRevealed(c.quirks);
+    /* Resolve stats. Stats may be either:
+        (a) a single object — use it if revealed;
+        (b) an array of per-book snapshots — take the latest revealed snapshot
+            and inherit any null numeric stats forward from previous snapshots,
+            so a value once established (e.g. Carl's DEX 10 at B2) persists.
+       The latest snapshot's `note` and `reveal` always win — those describe
+       the current state. */
+    const STAT_KEYS = ["str","con","dex","int","wis","cha"];
+    function resolveStats(c) {
+      if (!c.stats) return null;
+      if (!Array.isArray(c.stats)) {
+        return revealedAt(c.stats.reveal) ? c.stats : null;
+      }
+      const revealed = c.stats.filter(s => revealedAt(s.reveal));
+      if (!revealed.length) return null;
+      const latest = revealed[revealed.length - 1];
+      const merged = Object.assign({}, latest);
+      for (const k of STAT_KEYS) {
+        if (merged[k] == null) {
+          for (let i = revealed.length - 2; i >= 0; i--) {
+            if (revealed[i][k] != null) { merged[k] = revealed[i][k]; break; }
+          }
+        }
+      }
+      return merged;
+    }
+    const stats = resolveStats(c);
+
+    const fmtStamp = r => `<span class="stamp">B${r.b}·${r.c}</span>`;
+    const bioList = bio.length
+      ? `<ul class="timeline">${bio.map(x => `<li>${fmtStamp(x.reveal)}${x.text}</li>`).join("")}</ul>`
+      : `<div class="empty" style="padding:10px;">Nothing revealed yet.</div>`;
+    const quirksList = quirks.length
+      ? `<ul class="timeline">${quirks.map(x => `<li>${fmtStamp(x.reveal)}${x.text}</li>`).join("")}</ul>`
+      : `<div class="empty" style="padding:10px;">Nothing revealed yet.</div>`;
+
+    const classBlock = klass.length
+      ? `<ol class="class-steps">${klass.map(s => `
+          <li>
+            <span class="step-stamp">B${s.reveal.b}·${s.reveal.c}</span>
+            <span class="step-name">${escapeHtml(s.name)}</span>
+            ${s.note ? `<div class="step-note">${escapeHtml(s.note)}</div>` : ""}
+          </li>
+        `).join("")}</ol>`
+      : `<div class="empty" style="padding:10px;">No class picked yet.</div>`;
+
+    const role = c.role || "crawler";
+    let statBlock;
+    if (!stats) {
+      statBlock = `<div class="no-stats">Nothing documented for this book yet — slide forward.</div>`;
+    } else if (role === "crawler") {
+      const vals = [stats.str, stats.con, stats.dex, stats.int, stats.wis, stats.cha].filter(v => v != null);
+      const max = vals.length ? Math.max(...vals) : null;
+      statBlock = `
+        <div class="hex-stats">
+          ${statHex("str","STR",stats.str,max)}
+          ${statHex("con","CON",stats.con,max)}
+          ${statHex("dex","DEX",stats.dex,max)}
+          ${statHex("int","INT",stats.int,max)}
+          ${statHex("wis","WIS",stats.wis,max)}
+          ${statHex("cha","CHA",stats.cha,max)}
+        </div>
+        ${stats.note ? `<div class="stat-note">${escapeHtml(stats.note)}</div>` : ""}`;
+    } else {
+      /* Companions & NPCs: no six-stat hex — show role-coded vitals card. */
+      const roleHeading = role === "companion" ? "Companion vitals" : "NPC dossier";
+      statBlock = `
+        <div class="vitals">
+          <div class="vitals-head">${roleHeading} · <span>B${stats.reveal.b}·Ch${stats.reveal.c}</span></div>
+          <div class="vitals-body">${escapeHtml(stats.note || "")}</div>
+        </div>`;
+    }
+    /* Section heading adapts to role. */
+    const statSectionLabel = role === "crawler" ? "Stats" : (role === "companion" ? "Vitals" : "Dossier");
+    const classSectionLabel = role === "crawler" ? "Class progression" :
+                              role === "companion" ? "Growth & role" : "Function & history";
+
+    const gearBlock = gear.length
+      ? `<div class="gear-cards">${gear.map(g => `
+          <details class="gear-card">
+            <summary>
+              <span class="gear-name">${escapeHtml(g.name)}</span>
+              <span class="gear-stamp">B${g.reveal.b}·${g.reveal.c}</span>
+            </summary>
+            <div class="gear-detail">
+              ${g.desc ? `<div class="gear-kind">item</div><div class="gear-desc">${escapeHtml(g.desc)}</div>` : ""}
+            </div>
+          </details>
+        `).join("")}</div>`
+      : `<div class="empty" style="padding:10px;">No gear revealed yet.</div>`;
+
+    const skillBlock = skills.length
+      ? `<div class="skill-cards">${skills.map(s => `
+          <div class="skill-card">
+            <div class="skill-head">
+              <span class="skill-name">${escapeHtml(s.name)}</span>
+              <span class="gear-stamp">B${s.reveal.b}·${s.reveal.c}</span>
+            </div>
+            <div class="skill-desc">${escapeHtml(s.desc || "")}</div>
+          </div>
+        `).join("")}</div>`
+      : `<div class="empty" style="padding:10px;">No skills revealed yet.</div>`;
+
+    const roleBadge = `<span class="pill role-${role}">${role.toUpperCase()}</span>`;
+    crawlerDetail.innerHTML = `
+      <div class="char-sheet role-${role}">
+        <header class="sheet-head">
+          ${avatarFor(c)}
+          <div>
+            <h2>${escapeHtml(c.name)}</h2>
+            <div class="epithet">${escapeHtml(c.epithet || "")}</div>
+            <div class="badges">
+              ${roleBadge}
+              <span class="pill">${escapeHtml(c.species || "")}</span>
+              <span class="pill system">First seen :: B${c.firstAppears.b}·Ch${c.firstAppears.c}</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="sheet-grid">
+          <section class="sheet-section"><h4>${statSectionLabel}</h4>${statBlock}</section>
+          <section class="sheet-section"><h4>${classSectionLabel}</h4>${classBlock}</section>
+        </div>
+
+        <section class="sheet-section"><h4>Equipment · click to expand</h4>${gearBlock}</section>
+        <section class="sheet-section"><h4>Skills</h4>${skillBlock}</section>
+        <section class="sheet-section"><h4>Bio</h4>${bioList}</section>
+        <section class="sheet-section"><h4>Quirks &amp; what they will / won't do</h4>${quirksList}</section>
+      </div>`;
+  }
+
+  /* ---------------- map ---------------- */
+  const floorList   = document.getElementById("floorList");
+  const floorDetail = document.getElementById("floorDetail");
+  let currentFloorN = null;
+
+  function renderMap() {
+    floorList.innerHTML = "";
+    const visibleNs = DATA.floors.filter(entryRevealed).map(f => f.n);
+    for (const f of DATA.floors) {
+      const btn = document.createElement("button");
+      const known = visibleNs.includes(f.n);
+      btn.classList.toggle("locked", !known);
+      btn.textContent = known ? `Floor ${f.n} — ${f.name}` : `Floor ${f.n} — ???`;
+      if (known) btn.addEventListener("click", () => { currentFloorN = f.n; renderFloorDetail(); });
+      floorList.appendChild(btn);
+    }
+    if (!visibleNs.includes(currentFloorN)) currentFloorN = visibleNs[0] || null;
+    for (const b of floorList.children) {
+      const known = !b.classList.contains("locked");
+      if (known && b.textContent.startsWith(`Floor ${currentFloorN} `)) b.classList.add("active");
+    }
+    renderFloorDetail();
+  }
+
+  /* Per-floor backdrop: returns the inner SVG markup (no <svg> wrapper). All
+     drawn against a viewBox of 0 0 100 50 — coordinates in data/floors.js
+     match this coordinate system. */
+  function gridLines(regional) {
+    let lines = "";
+    for (let y = 5; y < 50; y += 5) {
+      const heavy = regional && (y === 15 || y === 30);
+      lines += `<line x1="0" y1="${y}" x2="100" y2="${y}" stroke="#8b6f47" stroke-width="${heavy ? 0.5 : 0.2}" stroke-dasharray="${heavy ? '2,1' : ''}"/>`;
+    }
+    for (let x = 5; x < 100; x += 5) {
+      const heavy = regional && (x === 25 || x === 50 || x === 75);
+      lines += `<line x1="${x}" y1="0" x2="${x}" y2="50" stroke="#8b6f47" stroke-width="${heavy ? 0.5 : 0.2}" stroke-dasharray="${heavy ? '2,1' : ''}"/>`;
+    }
+    return lines;
+  }
+  function floorBackdrop(n) {
+    const stamp = (label, color) =>
+      `<text x="2" y="4" font-family="SF Mono, Menlo, monospace" font-size="2" fill="${color}" letter-spacing="0.15">${label}</text>`;
+    switch (n) {
+      case 1:
+        return `<rect width="100" height="50" fill="#d8d4cb"/>
+          ${gridLines(false)}
+          ${stamp("F1 :: tutorial grid · fast-food saferooms", "#5c4628")}`;
+      case 2:
+        return `<rect width="100" height="50" fill="#cbcec3"/>
+          ${gridLines(true)}
+          <text x="50" y="48" text-anchor="middle" font-size="1.6" fill="#5c4628" font-style="italic" opacity="0.7">regional sections are sealed</text>
+          ${stamp("F2 :: final tutorial · final tutorial", "#5c4628")}`;
+      case 3:
+        return `<rect width="100" height="50" fill="#d4b896"/>
+          <path d="M 0,50 L 25,30 L 50,12 L 75,30 L 100,50 Z" fill="#a8825e" opacity="0.45"/>
+          <rect x="55" y="36" width="2" height="4" fill="#6a4a30"/>
+          <rect x="58" y="34" width="2" height="6" fill="#6a4a30"/>
+          <rect x="61" y="35" width="2" height="5" fill="#6a4a30"/>
+          <rect x="64" y="33" width="2" height="7" fill="#6a4a30"/>
+          <text x="60" y="47" font-size="1.5" fill="#6a4a30" font-style="italic">ruins</text>
+          <circle cx="18" cy="28" r="0.8" fill="#6a8f3d"/><circle cx="22" cy="32" r="0.8" fill="#6a8f3d"/><circle cx="38" cy="22" r="0.8" fill="#6a8f3d"/>
+          <text x="22" y="38" font-size="1.4" fill="#1c4e21" font-style="italic">villages</text>
+          ${stamp("F3 :: the over city · inside a dormant volcano", "#5c4628")}`;
+      case 4: {
+        let rings = "";
+        for (let r = 22; r >= 3; r -= 4) {
+          rings += `<circle cx="50" cy="25" r="${r}" stroke="#a8a8a8" stroke-width="0.25" fill="none"/>`;
+        }
+        return `<rect width="100" height="50" fill="#3d4250"/>
+          ${rings}
+          <circle cx="50" cy="25" r="1.5" fill="#c89538"/>
+          <text x="50" y="48" text-anchor="middle" font-size="1.4" fill="#aaa" font-style="italic">436 rings · colour-coded lines run inward</text>
+          ${stamp("F4 :: the iron tangle · subway floor", "#cfcfcf")}`;
+      }
+      case 5:
+        return `<rect width="100" height="50" fill="#c8d4dc"/>
+          <line x1="50" y1="0" x2="50" y2="50" stroke="#5c7235" stroke-width="0.4" stroke-dasharray="1,0.8"/>
+          <line x1="0" y1="25" x2="100" y2="25" stroke="#5c7235" stroke-width="0.4" stroke-dasharray="1,0.8"/>
+          <text x="25" y="14" text-anchor="middle" font-size="1.5" fill="#5c7235" font-style="italic">Air</text>
+          <text x="75" y="14" text-anchor="middle" font-size="1.5" fill="#5c7235" font-style="italic">Sea</text>
+          <text x="25" y="42" text-anchor="middle" font-size="1.5" fill="#5c7235" font-style="italic">Land</text>
+          <text x="75" y="42" text-anchor="middle" font-size="1.5" fill="#5c7235" font-style="italic">Subterranean</text>
+          ${stamp("F5 :: the bubbles · 4 quadrants per sub-world", "#5c4628")}`;
+      case 6:
+        return `<rect width="100" height="50" fill="#d6b4a3"/>
+          <circle cx="28" cy="24" r="9" fill="#b3261e" opacity="0.18" stroke="#8b1f1a" stroke-width="0.4"/>
+          <text x="28" y="26" text-anchor="middle" font-size="2" fill="#6e1612">Zockau</text>
+          ${Array.from({length: 30}, (_, i) => {
+            const ang = (i / 30) * Math.PI * 2;
+            const x = 28 + Math.cos(ang) * (12 + (i % 5));
+            const y = 24 + Math.sin(ang) * (9 + (i % 3));
+            return (x > 42 && x < 98 && y > 3 && y < 47) ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="0.4" fill="#6e1612"/>` : "";
+          }).join("")}
+          <text x="98" y="48" text-anchor="end" font-size="1.4" fill="#6e1612" font-style="italic">2,344 exits</text>
+          ${stamp("F6 :: the hunting grounds · 30 hr grace period", "#5c4628")}`;
+      case 7:
+        return `<rect width="100" height="50" fill="#dde4ea"/>
+          <path d="M 10,30 L 25,25 L 40,28 L 55,22 L 70,30 L 90,20" stroke="#6a8f3d" stroke-width="0.4" fill="none" opacity="0.55"/>
+          <path d="M 20,5 L 30,15 L 45,10 L 60,18 L 75,12 L 85,30" stroke="#6a8f3d" stroke-width="0.3" fill="none" opacity="0.45"/>
+          <path d="M 5,42 L 35,40 L 55,46 L 80,38" stroke="#6a8f3d" stroke-width="0.3" fill="none" opacity="0.4"/>
+          <text x="50" y="27" text-anchor="middle" font-size="3" fill="#5c7235" font-style="italic" opacity="0.55">[collapsed]</text>
+          ${stamp("F7 :: glass-tunnel race · broken in act one", "#5c4628")}`;
+      case 8:
+        return `<rect width="100" height="50" fill="#a8c8d4"/>
+          <ellipse cx="50" cy="25" rx="26" ry="20" fill="#dfecd5" opacity="0.55" stroke="#5c7235" stroke-width="0.3"/>
+          <path d="M 35,15 L 42,12 L 52,16 L 58,12 L 64,18 L 60,26 L 50,30 L 40,26 Z" fill="#6a8f3d" opacity="0.6"/>
+          <path d="M 30,30 L 38,32 L 44,36 L 36,40 Z" fill="#6a8f3d" opacity="0.5"/>
+          <circle cx="45" cy="24" r="1" fill="#b3261e" stroke="white" stroke-width="0.3"/>
+          <text x="45" y="22" text-anchor="middle" font-size="1.3" fill="#6e1612" font-style="italic">Cuba</text>
+          ${stamp("F8 :: earth replica · pre-collapse · card battles", "#1c4e21")}`;
+      case 9: {
+        const camps = [[15,9],[35,6],[50,4],[65,6],[85,9],[10,25],[90,25],[20,45],[80,45]];
+        return `<rect width="100" height="50" fill="#d9c39a"/>
+          <rect x="46" y="22" width="8" height="6" fill="#8b6f47" stroke="#5c4628" stroke-width="0.3"/>
+          <polygon points="44,22 47,18 50,22" fill="#8b6f47"/>
+          <polygon points="50,22 53,18 56,22" fill="#8b6f47"/>
+          <text x="50" y="33" text-anchor="middle" font-size="1.5" fill="#5c4628">Castle Larracos</text>
+          ${camps.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.1" fill="#b3261e" stroke="#6e1612" stroke-width="0.3"/>`).join("")}
+          <text x="98" y="48" text-anchor="end" font-size="1.3" fill="#5c4628" font-style="italic">9 sponsored factions · 30 days</text>
+          ${stamp("F9 :: faction wars · capture the centre", "#5c4628")}`;
+      }
+      default:
+        return `<defs><pattern id="hatch${n}" patternUnits="userSpaceOnUse" width="3" height="3">
+            <path d="M0,3 L3,0" stroke="#8b6f47" stroke-width="0.25"/>
+          </pattern></defs>
+          <rect width="100" height="50" fill="#ebdfc0"/>
+          <rect width="100" height="50" fill="url(#hatch${n})" opacity="0.4"/>
+          <text x="50" y="28" text-anchor="middle" font-size="3" fill="#8b6f47" font-style="italic">F${n} :: unsurveyed</text>`;
+    }
+  }
+  /* Per-type SVG glyph for a location pin. x,y are the centre. revealed=false
+     uses a fogged style. Pure SVG, drawn at viewBox units (~3 units wide). */
+  function locationIcon(type, x, y, revealed) {
+    const stroke = revealed ? "white" : "#8b6f47";
+    const fill   = revealed ? "#b3261e" : "#c9bd9e";
+    const w      = revealed ? 0.35 : 0.3;
+    const dash   = revealed ? "" : ` stroke-dasharray="0.5,0.4"`;
+    const op     = revealed ? "" : ` opacity="0.6"`;
+    switch (type) {
+      case "saferoom": // little house
+        return `<g${op} transform="translate(${x},${y})">
+          <polygon points="-1.6,0.2 0,-1.4 1.6,0.2" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+          <rect x="-1.3" y="0.1" width="2.6" height="1.6" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+          <rect x="-0.35" y="0.7" width="0.7" height="1" fill="${stroke}"/>
+        </g>`;
+      case "shop": // coin with $
+        return `<g${op} transform="translate(${x},${y})">
+          <circle r="1.4" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+          <text font-size="1.8" fill="${stroke}" text-anchor="middle" y="0.6" font-family="Iowan Old Style, serif" font-weight="bold">$</text>
+        </g>`;
+      case "stairwell": // stair steps
+        return `<g${op} transform="translate(${x},${y})">
+          <polyline points="-1.6,1.2 -0.7,1.2 -0.7,0.3 0.2,0.3 0.2,-0.6 1.6,-0.6" fill="none" stroke="${fill}" stroke-width="0.7" stroke-linecap="square"/>
+          <polyline points="-1.6,1.2 -0.7,1.2 -0.7,0.3 0.2,0.3 0.2,-0.6 1.6,-0.6" fill="none" stroke="${stroke}" stroke-width="0.25"/>
+        </g>`;
+      case "spawn": // star
+        return `<g${op} transform="translate(${x},${y})">
+          <polygon points="0,-1.6 0.5,-0.5 1.6,-0.5 0.7,0.3 1.0,1.5 0,0.8 -1.0,1.5 -0.7,0.3 -1.6,-0.5 -0.5,-0.5" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+        </g>`;
+      case "boss": // skull-ish circle with eye sockets
+        return `<g${op} transform="translate(${x},${y})">
+          <circle r="1.5" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+          <circle cx="-0.5" cy="-0.2" r="0.35" fill="${stroke}"/>
+          <circle cx="0.5" cy="-0.2" r="0.35" fill="${stroke}"/>
+          <rect x="-0.2" y="0.5" width="0.4" height="0.5" fill="${stroke}"/>
+        </g>`;
+      case "city": // town silhouette
+        return `<g${op} transform="translate(${x},${y})">
+          <rect x="-1.6" y="-0.3" width="3.2" height="1.7" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+          <polygon points="-1.6,-0.3 -0.8,-1.4 0,-0.3" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+          <polygon points="0.2,-0.3 1,-1.4 1.6,-0.3" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+          <rect x="-0.2" y="0.5" width="0.4" height="0.9" fill="${stroke}"/>
+        </g>`;
+      case "ruins": // broken columns
+        return `<g${op} transform="translate(${x},${y})">
+          <rect x="-1.4" y="-1.4" width="0.7" height="2.8" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+          <rect x="-0.2" y="-0.6" width="0.6" height="2" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+          <rect x="0.8" y="-1.1" width="0.6" height="2.5" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+        </g>`;
+      case "event": // sparkle / starburst
+        return `<g${op} transform="translate(${x},${y})">
+          <line x1="-1.6" y1="0" x2="1.6" y2="0" stroke="${fill}" stroke-width="0.45"/>
+          <line x1="0" y1="-1.6" x2="0" y2="1.6" stroke="${fill}" stroke-width="0.45"/>
+          <line x1="-1.1" y1="-1.1" x2="1.1" y2="1.1" stroke="${fill}" stroke-width="0.35"/>
+          <line x1="-1.1" y1="1.1" x2="1.1" y2="-1.1" stroke="${fill}" stroke-width="0.35"/>
+          <circle r="0.5" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>
+        </g>`;
+      case "npc": // person figurine
+        return `<g${op} transform="translate(${x},${y})">
+          <circle cy="-0.8" r="0.55" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+          <path d="M -0.9,1.2 L -0.45,-0.25 L 0.45,-0.25 L 0.9,1.2 Z" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+        </g>`;
+      case "mythic": // question-mark medallion
+        return `<g${op} transform="translate(${x},${y})">
+          <circle r="1.5" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+          <text font-size="2.2" fill="${stroke}" text-anchor="middle" y="0.8" font-family="Iowan Old Style, serif" font-weight="bold">?</text>
+        </g>`;
+      case "exit": // arrow
+        return `<g${op} transform="translate(${x},${y})">
+          <polygon points="-1.2,-0.6 0.4,-0.6 0.4,-1.2 1.6,0 0.4,1.2 0.4,0.6 -1.2,0.6" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}/>
+        </g>`;
+      default: // generic pin
+        return `<circle cx="${x}" cy="${y}" r="1.2" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash}${op}/>`;
+    }
+  }
+  /* Party path: a dashed System-blue line through revealed path waypoints, with
+     small arrowheads at the midpoints of each segment. */
+  function renderPath(f) {
+    if (!f.path || !f.path.length) return "";
+    const steps = f.path.filter(s => revealedAt(s.reveal));
+    if (steps.length < 2) return "";
+    const pts = steps.map(s => {
+      const loc = (f.locations || []).find(l => l.name === s.loc);
+      return loc ? { x: loc.x, y: loc.y } : null;
+    }).filter(Boolean);
+    if (pts.length < 2) return "";
+    const d = pts.map((p, i) => (i ? `L ${p.x.toFixed(1)},${p.y.toFixed(1)}` : `M ${p.x.toFixed(1)},${p.y.toFixed(1)}`)).join(" ");
+    const arrows = pts.slice(0, -1).map((p, i) => {
+      const n = pts[i + 1];
+      const mx = (p.x + n.x) / 2;
+      const my = (p.y + n.y) / 2;
+      const ang = Math.atan2(n.y - p.y, n.x - p.x) * 180 / Math.PI;
+      return `<polygon points="0,-0.7 1.4,0 0,0.7" fill="#1864c8" opacity="0.85" transform="translate(${mx.toFixed(1)},${my.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`;
+    }).join("");
+    return `<g class="party-path">
+      <path d="${d}" stroke="white" stroke-width="0.9" fill="none" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${d}" stroke="#1864c8" stroke-width="0.45" stroke-dasharray="1.6,1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      ${arrows}
+    </g>`;
+  }
+  function floorSVG(f) {
+    const knownLocs   = filterSubRevealed(f.locations || []);
+    const unknownLocs = (f.locations || []).filter(l => !revealedAt(l.reveal));
+    const totalLocs   = (f.locations || []).length;
+    const pinKnown = l => `
+      <g>
+        ${locationIcon(l.type, l.x, l.y, true)}
+        <text x="${l.x}" y="${(l.y || 25) + 3.7}" font-family="Iowan Old Style, serif" font-size="1.9" fill="#2a1810" text-anchor="middle" stroke="rgba(244,234,210,0.95)" stroke-width="0.7" paint-order="stroke">${escapeHtml(l.name)}</text>
+      </g>`;
+    const pinUnknown = l => `
+      <g>
+        ${locationIcon("mythic", l.x || 50, l.y || 25, false)}
+        <text x="${l.x || 50}" y="${((l.y || 25)) + 3.5}" font-family="Iowan Old Style, serif" font-size="1.9" fill="#8b6f47" text-anchor="middle" font-style="italic" opacity="0.7">???</text>
+      </g>`;
+    return `<svg class="loc-svg" viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      ${floorBackdrop(f.n)}
+      ${renderPath(f)}
+      ${unknownLocs.map(pinUnknown).join("")}
+      ${knownLocs.map(pinKnown).join("")}
+      <text x="98" y="6" text-anchor="end" font-family="SF Mono, Menlo, monospace" font-size="1.4" fill="#5c4628" opacity="0.85">${knownLocs.length} / ${totalLocs} surveyed</text>
+    </svg>`;
+  }
+  function mapLegend() {
+    const ic = (type, label) => `<span class="legend-item">
+      <svg viewBox="-2.5 -2.5 5 5" width="16" height="16">${locationIcon(type, 0, 0, true)}</svg>
+      ${label}
+    </span>`;
+    return `<div class="map-legend">
+      ${ic("spawn",     "spawn")}
+      ${ic("saferoom",  "saferoom")}
+      ${ic("city",      "city / faction")}
+      ${ic("boss",      "boss / mob")}
+      ${ic("event",     "event")}
+      ${ic("npc",       "named NPC")}
+      ${ic("ruins",     "ruins")}
+      ${ic("mythic",    "mythic / rumoured")}
+      ${ic("stairwell", "stairwell")}
+      ${ic("exit",      "exit cluster")}
+      <span class="legend-item legend-path"><span class="legend-dash"></span> party route</span>
+    </div>`;
+  }
+
+  function renderFloorDetail() {
+    if (!currentFloorN) { floorDetail.innerHTML = `<div class="empty">No floors known yet. Push the slider forward.</div>`; return; }
+    const f = DATA.floors.find(x => x.n === currentFloorN);
+    if (!f) { floorDetail.innerHTML = ""; return; }
+    const knownLocs = filterSubRevealed(f.locations);
+    const unknownLocs = (f.locations || []).filter(l => !revealedAt(l.reveal));
+    floorDetail.innerHTML = `
+      <div class="header-row">
+        <h2>Floor ${f.n} — ${escapeHtml(f.name)}</h2>
+        <span class="pill system">first seen :: B${f.firstAppears.b}·Ch${f.firstAppears.c}</span>
+      </div>
+      <div class="biome">${escapeHtml(f.biome || "—")}</div>
+      ${floorSVG(f)}
+      ${mapLegend()}
+      <h4>Known locations</h4>
+      <div class="locations">
+        ${knownLocs.map(l => `
+          <div class="location"><h5>${escapeHtml(l.name)}</h5><div class="desc">${escapeHtml(l.desc)}</div></div>`).join("")
+          || `<div class="empty" style="padding:8px;">None surveyed yet.</div>`}
+        ${unknownLocs.map(() => `
+          <div class="location fog"><h5>??? (heard of but not visited)</h5><div class="desc">A rumour. The fog has not lifted here.</div></div>`).join("")}
+      </div>`;
+  }
+
+  /* ---------------- bestiary + items ---------------- */
+  function renderBestiary() {
+    const list = document.getElementById("bestiaryList");
+    const visible = DATA.bestiary.filter(e => revealedAt(e.reveal));
+    if (!visible.length) { list.innerHTML = `<div class="empty">No monster sightings yet.</div>`; return; }
+    list.innerHTML = visible.map(e => `
+      <div class="row">
+        <h4>${escapeHtml(e.name)}</h4>
+        <div class="typ">${escapeHtml(e.type)}</div>
+        <div class="note">${escapeHtml(e.note)}</div>
+        <div class="floor">Floor ${e.floor}<br>B${e.reveal.b}·Ch${e.reveal.c}</div>
+      </div>`).join("");
+  }
+  function renderItems() {
+    const list = document.getElementById("itemsList");
+    const visible = DATA.items.filter(e => revealedAt(e.reveal));
+    if (!visible.length) { list.innerHTML = `<div class="empty">Loot manifest empty.</div>`; return; }
+
+    function ownerLabel(id) {
+      if (id === "world") return "World / saferoom shops";
+      if (id === "shared") return "Shared — party-wide";
+      if (id === "any")    return "Common items";
+      const c = DATA.crawlers.find(x => x.id === id);
+      return c ? `${c.name} — loadout` : id;
+    }
+    function ownerSub(id) {
+      const c = DATA.crawlers.find(x => x.id === id);
+      return c ? c.epithet : "";
+    }
+
+    /* Group visible items by owner. */
+    const groups = {};
+    for (const item of visible) {
+      const k = item.owner || "any";
+      (groups[k] = groups[k] || []).push(item);
+    }
+    /* Stable owner ordering: crawlers in data file order, then shared, world, any, then anything else. */
+    const order = [];
+    for (const c of DATA.crawlers) if (groups[c.id]) order.push(c.id);
+    for (const o of ["shared", "world", "any"]) if (groups[o]) order.push(o);
+    for (const o of Object.keys(groups)) if (!order.includes(o)) order.push(o);
+
+    list.innerHTML = order.map(id => {
+      const items = groups[id];
+      const sub = ownerSub(id);
+      return `
+        <div class="loadout">
+          <h3 class="owner-header">${escapeHtml(ownerLabel(id))}${sub ? ` <span class="owner-sub">${escapeHtml(sub)}</span>` : ""}</h3>
+          ${items.map(e => `
+            <div class="row">
+              <h4>${escapeHtml(e.name)}</h4>
+              <div class="typ">${escapeHtml(e.kind)}</div>
+              <div class="note">${escapeHtml(e.effect)}</div>
+              <div class="floor">Floor ${e.floor}<br>B${e.reveal.b}·Ch${e.reveal.c}</div>
+            </div>`).join("")}
+        </div>`;
+    }).join("");
+  }
+
+  /* ---------------- helpers ---------------- */
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function renderAll() { renderCrawlers(); renderMap(); renderBestiary(); renderItems(); }
+  renderAll();
+})();
+</script>
+</body>
+</html>
